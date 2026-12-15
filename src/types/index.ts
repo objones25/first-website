@@ -92,6 +92,15 @@ export interface ProjectCredit {
   note: string
 }
 
+// A report shown as its own PDF. `cover` is a picture of page 1, used on
+// phones in place of the embedded viewer.
+export interface ProjectPaper {
+  src: string
+  title: string
+  pages: number
+  cover: string
+}
+
 export interface Project {
   slug: string
   title: string
@@ -119,6 +128,7 @@ export interface Project {
   next?: string[]
   credits?: ProjectCredit[]
   video?: ProjectVideo
+  paper?: ProjectPaper
   images?: ProjectImage[]
   thumb?: ProjectThumb
   dataTables?: DataTable[]

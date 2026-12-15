@@ -20,6 +20,7 @@ To see every section filled in, run `npm run dev` and open `/projects/_template`
 | Highlights | `features` | Three to five claims, each with its evidence in the same sentence. |
 | What failed | `failures` | `{ title, detail }`: what was tried, what happened, what it showed. |
 | Limits | `limits` | What the result does not show: seeds, trials, conditions. |
+| Paper | `paper` | A PDF in `public/`, its title, page count, and a picture of page 1 (`cover`) for phones. |
 | Evidence | `images` | Figures with `src`, `alt` and a full caption. |
 | Data | `dataTables` | Tables a reader would want to check. Rows can expand through `detailFields`. |
 | Next | `next` | What you would do next. Leave it out for finished work. |
