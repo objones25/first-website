@@ -8,6 +8,7 @@ import { useGithubStats } from '@/hooks/useGithubStats'
 import { formatRelativeTime } from '@/lib/formatRelativeTime'
 import type { Project } from '@/types'
 import { DataTableBlock } from './DataTableBlock'
+import { PaperBlock } from './PaperBlock'
 import { ProjectVideoBlock } from './ProjectVideoBlock'
 import { projectSections, SECTION_LABELS, type SectionDef, type SectionId } from './sections'
 
@@ -171,6 +172,12 @@ export function ProjectPage({ project, indexLabel, back, prev, next, guide, bann
             {project.limits && project.limits.length > 0 && (
               <Section id="limits" guide={guide}>
                 <DashList items={project.limits} />
+              </Section>
+            )}
+
+            {project.paper && (
+              <Section id="paper" guide={guide}>
+                <PaperBlock paper={project.paper} />
               </Section>
             )}
 
