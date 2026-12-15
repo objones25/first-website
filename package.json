@@ -8,8 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"prerender/*.test.ts\"",
-    "og": "node scripts/og-images.ts"
+    "test": "node --test \"prerender/*.test.ts\" \"scripts/*.test.ts\"",
+    "og": "node scripts/og-images.ts",
+    "skills": "node scripts/sync-skills.ts"
   },
   "keywords": [],
   "author": "Owen Jones",
@@ -21,7 +22,8 @@
     "@vitejs/plugin-react-swc": "^4.2.3",
     "tailwindcss": "^4.2.1",
     "typescript": "^5.9.3",
-    "vite": "^6.4.1"
+    "vite": "^6.4.1",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@clerk/react-router": "^3.0.2",

@@ -36,7 +36,7 @@ export const pageMeta = {
   skills: {
     path: '/skills',
     title: 'Skills',
-    description: 'Claude Code skills I develop and maintain, shown with the output of the scripts they ship.',
+    description: 'Claude Code skills I develop and maintain.',
   },
   now: { path: '/now', title: 'Now', description: 'What Owen Jones is working on at the moment.' },
   archive: { path: '/archive', title: 'Archive', description: 'Earlier projects.' },

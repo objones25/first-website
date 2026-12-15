@@ -1,0 +1,114 @@
+{
+  "commit": "27e6de9",
+  "commitDate": "2026-12-15",
+  "skills": [
+    {
+      "name": "async-expert",
+      "summary": "Write, review and debug concurrent Python: asyncio, httpx, anyio, FastAPI.",
+      "references": 6,
+      "scripts": 1
+    },
+    {
+      "name": "audit-skill",
+      "summary": "Read-only fact-check of a Claude Code skill: checks its claims, scripts, examples and tests against code, official docs and research, and writes a cited report.",
+      "references": 8,
+      "scripts": 11
+    },
+    {
+      "name": "bash-scripting-specialist",
+      "summary": "Write, review, debug, harden and port bash scripts.",
+      "references": 7,
+      "scripts": 3
+    },
+    {
+      "name": "building-effective-agents",
+      "summary": "Design and diagnose AI agents: tools, context, memory, evals, security, multi-agent, cost.",
+      "references": 12,
+      "scripts": 8
+    },
+    {
+      "name": "design-patterns-expert",
+      "summary": "Decide how to structure Python code.",
+      "references": 11,
+      "scripts": 3
+    },
+    {
+      "name": "documentation-expert",
+      "summary": "Write, audit and fix codebase documentation grounded in the source: READMEs, CONTRIBUTING guides, API reference, docstrings, docs sites.",
+      "references": 5,
+      "scripts": 3
+    },
+    {
+      "name": "hook-writer",
+      "summary": "Design, write, test and debug Claude Code hooks.",
+      "references": 2,
+      "scripts": 4
+    },
+    {
+      "name": "massively-parallel-rl",
+      "summary": "Reinforcement learning with thousands to millions of vectorized environments on GPU or JAX.",
+      "references": 8,
+      "scripts": 8
+    },
+    {
+      "name": "negative-space-programming",
+      "summary": "Write and review code that states what must never happen: runtime checks, bounded loops, programmer errors that crash and operating errors that are handled.",
+      "references": 3,
+      "scripts": 1
+    },
+    {
+      "name": "observability-expert",
+      "summary": "Logging and experiment tracking for Python: stdlib logging, JSON logs, request and run ids, Weights & Biases.",
+      "references": 6,
+      "scripts": 1
+    },
+    {
+      "name": "pytest-expert",
+      "summary": "Build, audit and harden pytest suites.",
+      "references": 32,
+      "scripts": 4
+    },
+    {
+      "name": "pytorch",
+      "summary": "PyTorch engineering reference and debugging guide.",
+      "references": 18,
+      "scripts": 5
+    },
+    {
+      "name": "robot-learning-expert",
+      "summary": "Robot learning and RL.",
+      "references": 39,
+      "scripts": 6
+    },
+    {
+      "name": "scientific-computing",
+      "summary": "NumPy and SciPy engineering reference and debugging guide.",
+      "references": 14,
+      "scripts": 2
+    },
+    {
+      "name": "scriptify",
+      "summary": "Turn repeated tasks into tested scripts run through one command.",
+      "references": 4,
+      "scripts": 5
+    },
+    {
+      "name": "setup",
+      "summary": "Interview the user, then set up or re-tune a project for Claude Code: a lean CLAUDE.md, rules, permissions, hooks, subagents, project skills and .mcp.json, with unneeded plugins, skills and MCP servers switched off.",
+      "references": 4,
+      "scripts": 2
+    },
+    {
+      "name": "skill-builder",
+      "summary": "Create a new Claude Code skill, or bring an existing one up to standard, with evals, tests, a changelog and a conformance check.",
+      "references": 6,
+      "scripts": 4
+    },
+    {
+      "name": "transformer-architecture",
+      "summary": "Design, size, implement and debug decoder-only transformer LLMs.",
+      "references": 24,
+      "scripts": 6
+    }
+  ]
+}
