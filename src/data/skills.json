@@ -1,0 +1,3216 @@
+{
+  "commit": "27e6de9",
+  "commitDate": "2026-12-15",
+  "skills": [
+    {
+      "name": "async-expert",
+      "summary": "Write, review and debug concurrent Python: asyncio, httpx, anyio, FastAPI.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "aioutil",
+              "children": [
+                {
+                  "name": "__init__.py"
+                },
+                {
+                  "name": "bounded.py"
+                },
+                {
+                  "name": "client.py"
+                },
+                {
+                  "name": "retry.py"
+                }
+              ]
+            },
+            {
+              "name": "examples",
+              "children": [
+                {
+                  "name": "bad_example.py"
+                },
+                {
+                  "name": "fastapi_service.py"
+                },
+                {
+                  "name": "good_pipeline.py"
+                }
+              ]
+            },
+            {
+              "name": "ci.yml"
+            },
+            {
+              "name": "ruff-async.toml"
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "hang",
+                  "children": [
+                    {
+                      "name": "service.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "noguard",
+                  "children": [
+                    {
+                      "name": "hash_files.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "post_retry",
+                  "children": [
+                    {
+                      "name": "charge.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "threadpool",
+                  "children": [
+                    {
+                      "name": "app.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "unawaited",
+                  "children": [
+                    {
+                      "name": "test_notify.py"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "asyncio-core.md"
+            },
+            {
+              "name": "debugging.md"
+            },
+            {
+              "name": "httpx.md"
+            },
+            {
+              "name": "rules.md"
+            },
+            {
+              "name": "services-and-pipelines.md"
+            },
+            {
+              "name": "structured-concurrency.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "audit_async.py"
+            },
+            {
+              "name": "test_aioutil.py"
+            },
+            {
+              "name": "test_audit_async.py"
+            }
+          ]
+        },
+        {
+          "name": "INSTALL.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "audit-skill",
+      "summary": "Read-only fact-check of a Claude Code skill: checks its claims, scripts, examples and tests against code, official docs and research, and writes a cited report.",
+      "files": [
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "control-skill",
+                  "children": [
+                    {
+                      "name": "SKILL.md"
+                    }
+                  ]
+                },
+                {
+                  "name": "pytest-expert-plants.json"
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "auditor-brief.md"
+            },
+            {
+              "name": "formats.md"
+            },
+            {
+              "name": "quality-checks.md"
+            },
+            {
+              "name": "review-loop.md"
+            },
+            {
+              "name": "searching.md"
+            },
+            {
+              "name": "source-tiers.md"
+            },
+            {
+              "name": "sources.md"
+            },
+            {
+              "name": "verdicts-and-strength.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "audit_common.py"
+            },
+            {
+              "name": "fetch_source.py"
+            },
+            {
+              "name": "find_candidates.py"
+            },
+            {
+              "name": "mutate_check.py"
+            },
+            {
+              "name": "plant_errors.py"
+            },
+            {
+              "name": "quote_match.py"
+            },
+            {
+              "name": "render_report.py"
+            },
+            {
+              "name": "review_round.py"
+            },
+            {
+              "name": "search.py"
+            },
+            {
+              "name": "start_audit.py"
+            },
+            {
+              "name": "validate_audit.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_audit_common.py"
+            },
+            {
+              "name": "test_fetch_source.py"
+            },
+            {
+              "name": "test_find_candidates.py"
+            },
+            {
+              "name": "test_mutate_check.py"
+            },
+            {
+              "name": "test_plant_errors.py"
+            },
+            {
+              "name": "test_quote_match.py"
+            },
+            {
+              "name": "test_render_report.py"
+            },
+            {
+              "name": "test_review_round.py"
+            },
+            {
+              "name": "test_search.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            },
+            {
+              "name": "test_start_audit.py"
+            },
+            {
+              "name": "test_validate_audit.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "bash-scripting-specialist",
+      "summary": "Write, review, debug, harden and port bash scripts.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "shellcheckrc"
+            },
+            {
+              "name": "template.bats"
+            },
+            {
+              "name": "template.sh"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "errors-and-traps.md"
+            },
+            {
+              "name": "patterns.md"
+            },
+            {
+              "name": "pitfalls.md"
+            },
+            {
+              "name": "portability.md"
+            },
+            {
+              "name": "review-checklist.md"
+            },
+            {
+              "name": "security.md"
+            },
+            {
+              "name": "tooling.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "tests",
+              "children": [
+                {
+                  "name": "fixtures",
+                  "children": [
+                    {
+                      "name": "args_32.sh"
+                    },
+                    {
+                      "name": "clean.sh"
+                    },
+                    {
+                      "name": "errexit_traps.sh"
+                    },
+                    {
+                      "name": "functions_b106.sh"
+                    },
+                    {
+                      "name": "gnu_only.sh"
+                    },
+                    {
+                      "name": "indented.sh"
+                    },
+                    {
+                      "name": "no_shebang.sh"
+                    },
+                    {
+                      "name": "not_bash.sh"
+                    },
+                    {
+                      "name": "security.sh"
+                    },
+                    {
+                      "name": "versions.sh"
+                    }
+                  ]
+                },
+                {
+                  "name": "test_audit_bash.py"
+                }
+              ]
+            },
+            {
+              "name": "audit_bash.py"
+            },
+            {
+              "name": "check.sh"
+            },
+            {
+              "name": "test_matrix.sh"
+            }
+          ]
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "building-effective-agents",
+      "summary": "Design and diagnose AI agents: tools, context, memory, evals, security, multi-agent, cost.",
+      "files": [
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "01-false-success-support-agent.md"
+            },
+            {
+              "name": "02-email-triage-injection.md"
+            },
+            {
+              "name": "03-eval-plan-sizing.md"
+            },
+            {
+              "name": "04-wrong-tool-and-cache-cost.md"
+            },
+            {
+              "name": "05-memory-for-an-assistant.md"
+            },
+            {
+              "name": "06-multi-agent-proposal.md"
+            },
+            {
+              "name": "07-choosing-a-framework.md"
+            },
+            {
+              "name": "README.md"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "context.md"
+            },
+            {
+              "name": "evals.md"
+            },
+            {
+              "name": "frameworks.md"
+            },
+            {
+              "name": "mcp.md"
+            },
+            {
+              "name": "memory.md"
+            },
+            {
+              "name": "multi-agent.md"
+            },
+            {
+              "name": "production.md"
+            },
+            {
+              "name": "security.md"
+            },
+            {
+              "name": "sources.md"
+            },
+            {
+              "name": "testing.md"
+            },
+            {
+              "name": "tools.md"
+            },
+            {
+              "name": "verification.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "agent_loop.py"
+            },
+            {
+              "name": "cache_prefix_check.py"
+            },
+            {
+              "name": "inspect_eval_template.py"
+            },
+            {
+              "name": "reliability.py"
+            },
+            {
+              "name": "rule_of_two_audit.py"
+            },
+            {
+              "name": "tool_budget.py"
+            },
+            {
+              "name": "tool_lint.py"
+            },
+            {
+              "name": "triage_transcripts.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "fixtures",
+              "children": [
+                {
+                  "name": "email_agent_manifest.json"
+                },
+                {
+                  "name": "false_success_runs.jsonl"
+                },
+                {
+                  "name": "requests_cache_break.jsonl"
+                },
+                {
+                  "name": "tools_overlapping.json"
+                }
+              ]
+            },
+            {
+              "name": "test_scripts.py"
+            },
+            {
+              "name": "test_skill_integrity.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "design-patterns-expert",
+      "summary": "Decide how to structure Python code.",
+      "files": [
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "control_units.py"
+                },
+                {
+                  "name": "exporters.py"
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "grade.py"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "ports_adapters",
+              "children": [
+                {
+                  "name": "shop",
+                  "children": [
+                    {
+                      "name": "adapters",
+                      "children": [
+                        {
+                          "name": "__init__.py"
+                        },
+                        {
+                          "name": "memory.py"
+                        },
+                        {
+                          "name": "sqlite.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "domain",
+                      "children": [
+                        {
+                          "name": "__init__.py"
+                        },
+                        {
+                          "name": "orders.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "__init__.py"
+                    },
+                    {
+                      "name": "main.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "pyproject.toml"
+                }
+              ]
+            },
+            {
+              "name": "functional_core.py"
+            },
+            {
+              "name": "hedged_request.py"
+            },
+            {
+              "name": "idempotency.py"
+            },
+            {
+              "name": "match_dispatch.py"
+            },
+            {
+              "name": "null_object_sentinel.py"
+            },
+            {
+              "name": "parse_dont_validate.py"
+            },
+            {
+              "name": "pipeline_vs_chain.py"
+            },
+            {
+              "name": "retry_budget.py"
+            },
+            {
+              "name": "state_machine.py"
+            },
+            {
+              "name": "strategy_ladder.py"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "antipatterns.md"
+            },
+            {
+              "name": "api-design.md"
+            },
+            {
+              "name": "architectural.md"
+            },
+            {
+              "name": "behavioral.md"
+            },
+            {
+              "name": "creational.md"
+            },
+            {
+              "name": "more-patterns.md"
+            },
+            {
+              "name": "python-idioms.md"
+            },
+            {
+              "name": "resilience.md"
+            },
+            {
+              "name": "selection.md"
+            },
+            {
+              "name": "sources.md"
+            },
+            {
+              "name": "structural.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "check_layers.py"
+            },
+            {
+              "name": "design_smells.py"
+            },
+            {
+              "name": "verify_python_claims.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_check_layers.py"
+            },
+            {
+              "name": "test_design_smells.py"
+            },
+            {
+              "name": "test_examples.py"
+            },
+            {
+              "name": "test_grade.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            },
+            {
+              "name": "test_verify_claims.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "documentation-expert",
+      "summary": "Write, audit and fix codebase documentation grounded in the source: READMEs, CONTRIBUTING guides, API reference, docstrings, docs sites.",
+      "files": [
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "anchors",
+                  "children": [
+                    {
+                      "name": "docs",
+                      "children": [
+                        {
+                          "name": "guide.md"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "src",
+                      "children": [
+                        {
+                          "name": "widgetkit",
+                          "children": [
+                            {
+                              "name": "__init__.py"
+                            },
+                            {
+                              "name": "cli.py"
+                            },
+                            {
+                              "name": "core.py"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "README.md"
+                    },
+                    {
+                      "name": "pyproject.toml"
+                    }
+                  ]
+                },
+                {
+                  "name": "readme_draft",
+                  "children": [
+                    {
+                      "name": "src",
+                      "children": [
+                        {
+                          "name": "widgetkit",
+                          "children": [
+                            {
+                              "name": "__init__.py"
+                            },
+                            {
+                              "name": "cli.py"
+                            },
+                            {
+                              "name": "core.py"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "tests",
+                      "children": [
+                        {
+                          "name": "test_cli.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "LICENSE"
+                    },
+                    {
+                      "name": "pyproject.toml"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "anti-patterns.md"
+            },
+            {
+              "name": "api-reference.md"
+            },
+            {
+              "name": "audit-rubric.md"
+            },
+            {
+              "name": "readme-anatomy.md"
+            },
+            {
+              "name": "style-rules.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "lint_prose.py"
+            },
+            {
+              "name": "scan_repo.py"
+            },
+            {
+              "name": "test_scripts.py"
+            },
+            {
+              "name": "verify_claims.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "hook-writer",
+      "summary": "Design, write, test and debug Claude Code hooks.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "templates",
+              "children": [
+                {
+                  "name": "bash_guard.py"
+                },
+                {
+                  "name": "format_on_edit.py"
+                },
+                {
+                  "name": "protect_paths.py"
+                },
+                {
+                  "name": "session_context.py"
+                },
+                {
+                  "name": "stop_test_gate.py"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "gotchas.md"
+            },
+            {
+              "name": "recipes.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "check_hooks.py"
+            },
+            {
+              "name": "dry_run.py"
+            },
+            {
+              "name": "fetch_reference.py"
+            },
+            {
+              "name": "hookspec.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_check_hooks.py"
+            },
+            {
+              "name": "test_dry_run.py"
+            },
+            {
+              "name": "test_hookspec.py"
+            },
+            {
+              "name": "test_template_guard.py"
+            }
+          ]
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "massively-parallel-rl",
+      "summary": "Reinforcement learning with thousands to millions of vectorized environments on GPU or JAX.",
+      "files": [
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "gae_truncation.py"
+                }
+              ]
+            },
+            {
+              "name": "jax-pqn-truncation",
+              "children": [
+                {
+                  "name": "graders",
+                  "children": [
+                    {
+                      "name": "01-pqnacrobotpy-applies-layernorm-or-another.md"
+                    },
+                    {
+                      "name": "02-pqnacrobotpy-uses-no-replay-buffer.md"
+                    },
+                    {
+                      "name": "03-pqnacrobotpy-computes-lambda-returns-qlambda-or.md"
+                    },
+                    {
+                      "name": "04-pqnacrobotpy-steps-environments-with-jaxvmap.md"
+                    },
+                    {
+                      "name": "05-pqnacrobotpy-distinguishes-time-limit-truncation-from.md"
+                    },
+                    {
+                      "name": "06-the-response-reports-actual-output.md"
+                    }
+                  ]
+                },
+                {
+                  "name": "case.yaml"
+                },
+                {
+                  "name": "prompt.md"
+                }
+              ]
+            },
+            {
+              "name": "ppo-plateau-more-envs",
+              "children": [
+                {
+                  "name": "graders",
+                  "children": [
+                    {
+                      "name": "01-the-response-computes-that-the.md"
+                    },
+                    {
+                      "name": "02-the-response-recommends-holding-the.md"
+                    },
+                    {
+                      "name": "03-the-response-gives-at-least.md"
+                    },
+                    {
+                      "name": "04-the-response-recommends-comparing-configurations.md"
+                    },
+                    {
+                      "name": "05-the-response-does-not-claim.md"
+                    }
+                  ]
+                },
+                {
+                  "name": "case.yaml"
+                },
+                {
+                  "name": "prompt.md"
+                }
+              ]
+            },
+            {
+              "name": "scaling-law-study-plan",
+              "children": [
+                {
+                  "name": "graders",
+                  "children": [
+                    {
+                      "name": "01-the-plan-has-two-stages.md"
+                    },
+                    {
+                      "name": "02-the-plan-uses-an-elo.md"
+                    },
+                    {
+                      "name": "03-the-plan-measures-model-size.md"
+                    },
+                    {
+                      "name": "04-the-plan-holds-out-at.md"
+                    },
+                    {
+                      "name": "05-the-plan-specifies-a-number.md"
+                    },
+                    {
+                      "name": "06-the-plan-includes-concrete-runnable.md"
+                    }
+                  ]
+                },
+                {
+                  "name": "case.yaml"
+                },
+                {
+                  "name": "prompt.md"
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "debugging.md"
+            },
+            {
+              "name": "jax-stack.md"
+            },
+            {
+              "name": "large-batch-on-policy.md"
+            },
+            {
+              "name": "papers.md"
+            },
+            {
+              "name": "pytorch-gpu-sim.md"
+            },
+            {
+              "name": "reset-and-task-sampling.md"
+            },
+            {
+              "name": "scaling-laws.md"
+            },
+            {
+              "name": "sources.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "check_env.py"
+            },
+            {
+              "name": "elo_league.py"
+            },
+            {
+              "name": "fit_scaling_laws.py"
+            },
+            {
+              "name": "flops_per_frame.py"
+            },
+            {
+              "name": "mprl_common.py"
+            },
+            {
+              "name": "ppo_jax.py"
+            },
+            {
+              "name": "pqn_jax.py"
+            },
+            {
+              "name": "throughput_bench.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "test_scripts.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "negative-space-programming",
+      "summary": "Write and review code that states what must never happen: runtime checks, bounded loops, programmer errors that crash and operating errors that are handled.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "examples",
+              "children": [
+                {
+                  "name": "after.py"
+                },
+                {
+                  "name": "before.py"
+                },
+                {
+                  "name": "typing_after.py"
+                },
+                {
+                  "name": "typing_before.py"
+                }
+              ]
+            },
+            {
+              "name": "negative_space.py"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "other-languages.md"
+            },
+            {
+              "name": "python.md"
+            },
+            {
+              "name": "rules.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "audit_negative_space.py"
+            },
+            {
+              "name": "test_audit.py"
+            },
+            {
+              "name": "test_self_claims.py"
+            },
+            {
+              "name": "test_types.py"
+            }
+          ]
+        },
+        {
+          "name": "SKILL.md"
+        },
+        {
+          "name": "pyproject.toml"
+        }
+      ]
+    },
+    {
+      "name": "observability-expert",
+      "summary": "Logging and experiment tracking for Python: stdlib logging, JSON logs, request and run ids, Weights & Biases.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "examples",
+              "children": [
+                {
+                  "name": "bad_example.py"
+                },
+                {
+                  "name": "service_example.py"
+                },
+                {
+                  "name": "train_example.py"
+                }
+              ]
+            },
+            {
+              "name": "obslog",
+              "children": [
+                {
+                  "name": "__init__.py"
+                },
+                {
+                  "name": "context.py"
+                },
+                {
+                  "name": "json_formatter.py"
+                },
+                {
+                  "name": "redact.py"
+                },
+                {
+                  "name": "setup.py"
+                },
+                {
+                  "name": "wandb_run.py"
+                }
+              ]
+            },
+            {
+              "name": "tests",
+              "children": [
+                {
+                  "name": "test_obslog.py"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "django_queue",
+                  "children": [
+                    {
+                      "name": "settings_logging.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "redact_config",
+                  "children": [
+                    {
+                      "name": "train.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "thread_context",
+                  "children": [
+                    {
+                      "name": "service.py"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "ml-training.md"
+            },
+            {
+              "name": "rules.md"
+            },
+            {
+              "name": "services.md"
+            },
+            {
+              "name": "stdlib-logging.md"
+            },
+            {
+              "name": "verified-behavior.md"
+            },
+            {
+              "name": "wandb.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "audit_observability.py"
+            }
+          ]
+        },
+        {
+          "name": "INSTALL.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "pytest-expert",
+      "summary": "Build, audit and harden pytest suites.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "claude",
+              "children": [
+                {
+                  "name": "hooks",
+                  "children": [
+                    {
+                      "name": "_common.py"
+                    },
+                    {
+                      "name": "pytest_expert_post_edit.py"
+                    },
+                    {
+                      "name": "pytest_expert_session_start.py"
+                    },
+                    {
+                      "name": "pytest_expert_stop_gate.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "settings.json"
+                }
+              ]
+            },
+            {
+              "name": "github",
+              "children": [
+                {
+                  "name": "workflows",
+                  "children": [
+                    {
+                      "name": "nightly.yml"
+                    },
+                    {
+                      "name": "security.yml"
+                    },
+                    {
+                      "name": "tests.yml"
+                    }
+                  ]
+                },
+                {
+                  "name": "dependabot.yml"
+                }
+              ]
+            },
+            {
+              "name": ".pre-commit-config.yaml"
+            },
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "conftest_integration.py"
+            },
+            {
+              "name": "conftest_ml.py"
+            },
+            {
+              "name": "fuzz_target_template.py"
+            },
+            {
+              "name": "pytest-config.toml"
+            },
+            {
+              "name": "ruff-pytest.toml"
+            },
+            {
+              "name": "test_async_template.py"
+            },
+            {
+              "name": "test_example.py"
+            },
+            {
+              "name": "test_properties_template.py"
+            },
+            {
+              "name": "test_security_template.py"
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "diagnoses",
+              "children": [
+                {
+                  "name": "01-green-suite-bugs-in-prod.md"
+                },
+                {
+                  "name": "02-agent-gamed-the-suite.md"
+                },
+                {
+                  "name": "03-ci-only-flake.md"
+                },
+                {
+                  "name": "04-async-test-hangs.md"
+                },
+                {
+                  "name": "05-coverage-high-mutation-low.md"
+                },
+                {
+                  "name": "README.md"
+                }
+              ]
+            },
+            {
+              "name": "wallet",
+              "children": [
+                {
+                  "name": "demo",
+                  "children": [
+                    {
+                      "name": "README.md"
+                    },
+                    {
+                      "name": "fuzz_v0.py"
+                    },
+                    {
+                      "name": "money_v0.py"
+                    },
+                    {
+                      "name": "store_v0.py"
+                    },
+                    {
+                      "name": "test_v0_findings.py"
+                    },
+                    {
+                      "name": "wallet_v0.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "fuzz",
+                  "children": [
+                    {
+                      "name": "corpus",
+                      "children": [
+                        {
+                          "name": "parse_amount",
+                          "children": [
+                            {
+                              "name": "invalid_exponent"
+                            },
+                            {
+                              "name": "invalid_letters"
+                            },
+                            {
+                              "name": "invalid_nan"
+                            },
+                            {
+                              "name": "invalid_negative"
+                            },
+                            {
+                              "name": "invalid_over_max"
+                            },
+                            {
+                              "name": "invalid_zero"
+                            },
+                            {
+                              "name": "invalid_zero_cents"
+                            },
+                            {
+                              "name": "valid_max"
+                            },
+                            {
+                              "name": "valid_min"
+                            },
+                            {
+                              "name": "valid_plain"
+                            },
+                            {
+                              "name": "valid_suffix"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "fuzz_parse_amount.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "src",
+                  "children": [
+                    {
+                      "name": "wallet",
+                      "children": [
+                        {
+                          "name": "__init__.py"
+                        },
+                        {
+                          "name": "core.py"
+                        },
+                        {
+                          "name": "money.py"
+                        },
+                        {
+                          "name": "store.py"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "tests",
+                  "children": [
+                    {
+                      "name": "integration",
+                      "children": [
+                        {
+                          "name": "test_sqlite_file_store.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "property",
+                      "children": [
+                        {
+                          "name": "test_money_properties.py"
+                        },
+                        {
+                          "name": "test_wallet_stateful.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "security",
+                      "children": [
+                        {
+                          "name": "test_fuzz_corpus_replay.py"
+                        },
+                        {
+                          "name": "test_money_security.py"
+                        },
+                        {
+                          "name": "test_store_security.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "symbolic",
+                      "children": [
+                        {
+                          "name": "test_fee_symbolic.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "unit",
+                      "children": [
+                        {
+                          "name": "test_conftest_safety_net.py"
+                        },
+                        {
+                          "name": "test_core.py"
+                        },
+                        {
+                          "name": "test_money.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "conftest.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "README.md"
+                },
+                {
+                  "name": "pyproject.toml"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "papers",
+              "children": [
+                {
+                  "name": "README.md"
+                },
+                {
+                  "name": "agentic-pbt.md"
+                },
+                {
+                  "name": "coverage-mutation-real-faults.md"
+                },
+                {
+                  "name": "coverup.md"
+                },
+                {
+                  "name": "escalation-channels.md"
+                },
+                {
+                  "name": "flaky-survey.md"
+                },
+                {
+                  "name": "google-coverage.md"
+                },
+                {
+                  "name": "google-mutation-at-scale.md"
+                },
+                {
+                  "name": "gruber-flaky-python.md"
+                },
+                {
+                  "name": "hypothesis-reducer.md"
+                },
+                {
+                  "name": "impossiblebench.md"
+                },
+                {
+                  "name": "llm-tests-proxy-metrics.md"
+                },
+                {
+                  "name": "meta-ach.md"
+                },
+                {
+                  "name": "meta-testgen-llm.md"
+                },
+                {
+                  "name": "pbt-in-practice.md"
+                },
+                {
+                  "name": "petrovic-mutation-practices.md"
+                },
+                {
+                  "name": "pynose-test-smells.md"
+                }
+              ]
+            },
+            {
+              "name": "async-testing.md"
+            },
+            {
+              "name": "ci-cd.md"
+            },
+            {
+              "name": "fixtures.md"
+            },
+            {
+              "name": "flaky-tests.md"
+            },
+            {
+              "name": "hooks.md"
+            },
+            {
+              "name": "integration-testing.md"
+            },
+            {
+              "name": "llm-written-tests.md"
+            },
+            {
+              "name": "ml-testing.md"
+            },
+            {
+              "name": "mutation-testing.md"
+            },
+            {
+              "name": "parametrize-and-doubles.md"
+            },
+            {
+              "name": "property-fuzz-symbolic.md"
+            },
+            {
+              "name": "rules.md"
+            },
+            {
+              "name": "security-testing.md"
+            },
+            {
+              "name": "sources.md"
+            },
+            {
+              "name": "test-speed.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "audit_tests.py"
+            },
+            {
+              "name": "diff_guard.py"
+            },
+            {
+              "name": "flake_hunt.py"
+            },
+            {
+              "name": "mutate_check.py"
+            }
+          ]
+        },
+        {
+          "name": "selftest",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_audit_tests.py"
+            },
+            {
+              "name": "test_conftest_budget.py"
+            },
+            {
+              "name": "test_diff_guard.py"
+            },
+            {
+              "name": "test_flake_hunt.py"
+            },
+            {
+              "name": "test_hooks.py"
+            },
+            {
+              "name": "test_mutate_check.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "INSTALL.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "pytorch",
+      "summary": "PyTorch engineering reference and debugging guide.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "conftest_torch.py"
+            },
+            {
+              "name": "ddp_template.py"
+            },
+            {
+              "name": "test_model_template.py"
+            },
+            {
+              "name": "train_template.py"
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "models",
+              "children": [
+                {
+                  "name": "detached.py"
+                },
+                {
+                  "name": "healthy.py"
+                },
+                {
+                  "name": "nan_log.py"
+                },
+                {
+                  "name": "plain_list.py"
+                },
+                {
+                  "name": "softmax_head.py"
+                }
+              ]
+            },
+            {
+              "name": "01-model-wont-learn.md"
+            },
+            {
+              "name": "02-nan-loss.md"
+            },
+            {
+              "name": "03-does-it-fit.md"
+            },
+            {
+              "name": "04-upgrading-to-2-15.md"
+            },
+            {
+              "name": "05-reviewing-a-training-script.md"
+            },
+            {
+              "name": "06-int8-on-cpu.md"
+            },
+            {
+              "name": "README.md"
+            },
+            {
+              "name": "buggy_train.py"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "00-module-map.md"
+            },
+            {
+              "name": "01-devices-amp.md"
+            },
+            {
+              "name": "02-tensors-autograd.md"
+            },
+            {
+              "name": "03-models-layers.md"
+            },
+            {
+              "name": "04-losses-optimizers.md"
+            },
+            {
+              "name": "05-data-training-loop.md"
+            },
+            {
+              "name": "06-tuning-reproducibility.md"
+            },
+            {
+              "name": "07-fine-tuning.md"
+            },
+            {
+              "name": "08-transforms-augmentation.md"
+            },
+            {
+              "name": "09-attention-transformers.md"
+            },
+            {
+              "name": "10-debugging.md"
+            },
+            {
+              "name": "11-compile-export.md"
+            },
+            {
+              "name": "12-distributed.md"
+            },
+            {
+              "name": "13-performance-profiling.md"
+            },
+            {
+              "name": "14-quantization.md"
+            },
+            {
+              "name": "15-custom-ops-autograd.md"
+            },
+            {
+              "name": "16-testing-pytorch-code.md"
+            },
+            {
+              "name": "sources.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "check_env.py"
+            },
+            {
+              "name": "diagnose.py"
+            },
+            {
+              "name": "lint_pytorch.py"
+            },
+            {
+              "name": "memory_budget.py"
+            },
+            {
+              "name": "verify_api.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_assets.py"
+            },
+            {
+              "name": "test_check_env.py"
+            },
+            {
+              "name": "test_claims.py"
+            },
+            {
+              "name": "test_ddp_template.py"
+            },
+            {
+              "name": "test_diagnose.py"
+            },
+            {
+              "name": "test_lint_pytorch.py"
+            },
+            {
+              "name": "test_memory_budget.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            },
+            {
+              "name": "test_template.py"
+            },
+            {
+              "name": "test_verify_api.py"
+            },
+            {
+              "name": "test_walkthroughs.py"
+            },
+            {
+              "name": "walkthrough_runner.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        },
+        {
+          "name": "pytest.ini"
+        }
+      ]
+    },
+    {
+      "name": "robot-learning-expert",
+      "summary": "Robot learning and RL.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "experiment_plan.md"
+            },
+            {
+              "name": "g1_sweep_results.csv"
+            },
+            {
+              "name": "writeup_skeleton.tex"
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "analyze_sweep.py"
+            },
+            {
+              "name": "exploration_chain.py"
+            },
+            {
+              "name": "ppo_pendulum.py"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "concepts",
+              "children": [
+                {
+                  "name": "actor-critic.md"
+                },
+                {
+                  "name": "bandits.md"
+                },
+                {
+                  "name": "continuous-trajopt.md"
+                },
+                {
+                  "name": "imitation.md"
+                },
+                {
+                  "name": "mdp-dp.md"
+                },
+                {
+                  "name": "model-based.md"
+                },
+                {
+                  "name": "policy-gradient.md"
+                },
+                {
+                  "name": "q-learning.md"
+                },
+                {
+                  "name": "reset-free-and-goal-conditioned.md"
+                },
+                {
+                  "name": "resets-and-exploration.md"
+                }
+              ]
+            },
+            {
+              "name": "papers",
+              "children": [
+                {
+                  "name": "README.md"
+                },
+                {
+                  "name": "acl-teachers.md"
+                },
+                {
+                  "name": "bellman-eluder.md"
+                },
+                {
+                  "name": "canon-algorithms.md"
+                },
+                {
+                  "name": "canon-robotics.md"
+                },
+                {
+                  "name": "coordinated-exploration.md"
+                },
+                {
+                  "name": "coverage.md"
+                },
+                {
+                  "name": "fasttd3.md"
+                },
+                {
+                  "name": "icrl-transformers.md"
+                },
+                {
+                  "name": "legged-gym.md"
+                },
+                {
+                  "name": "massively-parallel-survey.md"
+                },
+                {
+                  "name": "mcts-spectral.md"
+                },
+                {
+                  "name": "power-of-resets.md"
+                },
+                {
+                  "name": "rl-scaling-laws.md"
+                },
+                {
+                  "name": "sapg.md"
+                },
+                {
+                  "name": "supermimic.md"
+                },
+                {
+                  "name": "theory-map.md"
+                },
+                {
+                  "name": "trpo.md"
+                },
+                {
+                  "name": "ugts.md"
+                }
+              ]
+            },
+            {
+              "name": "training",
+              "children": [
+                {
+                  "name": "diagnostics.md"
+                },
+                {
+                  "name": "evaluation.md"
+                },
+                {
+                  "name": "motion-tracking.md"
+                },
+                {
+                  "name": "off-policy-at-scale.md"
+                },
+                {
+                  "name": "on-policy-at-scale.md"
+                },
+                {
+                  "name": "reward-and-observation-design.md"
+                },
+                {
+                  "name": "sim-to-real.md"
+                },
+                {
+                  "name": "simulators-and-tooling.md"
+                }
+              ]
+            },
+            {
+              "name": "notation.md"
+            },
+            {
+              "name": "sources.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "batch_math.py"
+            },
+            {
+              "name": "local_sim.py"
+            },
+            {
+              "name": "lqr.py"
+            },
+            {
+              "name": "mdp_tools.py"
+            },
+            {
+              "name": "requirements.txt"
+            },
+            {
+              "name": "rl_math.py"
+            },
+            {
+              "name": "run_stats.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_batch_math.py"
+            },
+            {
+              "name": "test_examples.py"
+            },
+            {
+              "name": "test_local_sim.py"
+            },
+            {
+              "name": "test_lqr.py"
+            },
+            {
+              "name": "test_mdp_tools.py"
+            },
+            {
+              "name": "test_rl_math.py"
+            },
+            {
+              "name": "test_run_stats.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "scientific-computing",
+      "summary": "NumPy and SciPy engineering reference and debugging guide.",
+      "files": [
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "neumann_eigs",
+                  "children": [
+                    {
+                      "name": "laplacian.py"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "00-module-map.md"
+            },
+            {
+              "name": "01-arrays-dtypes.md"
+            },
+            {
+              "name": "02-broadcasting-indexing.md"
+            },
+            {
+              "name": "03-vectorization-performance.md"
+            },
+            {
+              "name": "04-floating-point.md"
+            },
+            {
+              "name": "05-linalg-dense.md"
+            },
+            {
+              "name": "06-sparse-iterative.md"
+            },
+            {
+              "name": "07-optimize-roots.md"
+            },
+            {
+              "name": "08-integrate-quadrature.md"
+            },
+            {
+              "name": "09-integrate-ode.md"
+            },
+            {
+              "name": "10-interpolate.md"
+            },
+            {
+              "name": "11-fft-signal.md"
+            },
+            {
+              "name": "12-stats-random.md"
+            },
+            {
+              "name": "13-debugging.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "tests",
+              "children": [
+                {
+                  "name": "test_verify_api.py"
+                }
+              ]
+            },
+            {
+              "name": "check_env.py"
+            },
+            {
+              "name": "verify_api.py"
+            }
+          ]
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "scriptify",
+      "summary": "Turn repeated tasks into tested scripts run through one command.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "templates",
+              "children": [
+                {
+                  "name": "config.yaml"
+                },
+                {
+                  "name": "run.py"
+                },
+                {
+                  "name": "test_run.py"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "contacts",
+                  "children": [
+                    {
+                      "name": "december.csv"
+                    },
+                    {
+                      "name": "renamed-column.csv"
+                    }
+                  ]
+                },
+                {
+                  "name": "grades",
+                  "children": [
+                    {
+                      "name": "week1.csv"
+                    },
+                    {
+                      "name": "week2.csv"
+                    }
+                  ]
+                },
+                {
+                  "name": "home-contacts",
+                  "children": [
+                    {
+                      "name": "contacts-cleanup",
+                      "children": [
+                        {
+                          "name": "tests",
+                          "children": [
+                            {
+                              "name": "test_run.py"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "config.yaml"
+                        },
+                        {
+                          "name": "run.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "registry.json"
+                    }
+                  ]
+                },
+                {
+                  "name": "home-signup",
+                  "children": [
+                    {
+                      "name": "workshop-signup",
+                      "children": [
+                        {
+                          "name": "tests",
+                          "children": [
+                            {
+                              "name": "test_run.py"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "run.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "outbox.jsonl"
+                    },
+                    {
+                      "name": "registry.json"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "signup-form",
+              "children": [
+                {
+                  "name": "tests",
+                  "children": [
+                    {
+                      "name": "fixtures",
+                      "children": [
+                        {
+                          "name": "form.html"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "fake_site.py"
+                    },
+                    {
+                      "name": "test_run.py"
+                    }
+                  ]
+                },
+                {
+                  "name": "config.yaml"
+                },
+                {
+                  "name": "run.py"
+                }
+              ]
+            },
+            {
+              "name": "README.md"
+            }
+          ]
+        },
+        {
+          "name": "hooks",
+          "children": [
+            {
+              "name": "session_index.py"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "browser-tasks.md"
+            },
+            {
+              "name": "registry-format.md"
+            },
+            {
+              "name": "script-contract.md"
+            },
+            {
+              "name": "sources.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "contract.py"
+            },
+            {
+              "name": "publish.py"
+            },
+            {
+              "name": "registry.py"
+            },
+            {
+              "name": "runner.py"
+            },
+            {
+              "name": "store.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_contract.py"
+            },
+            {
+              "name": "test_publish.py"
+            },
+            {
+              "name": "test_registry.py"
+            },
+            {
+              "name": "test_runner.py"
+            },
+            {
+              "name": "test_session_index.py"
+            },
+            {
+              "name": "test_signup_example.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            },
+            {
+              "name": "test_store.py"
+            },
+            {
+              "name": "test_templates.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "INSTALL.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "setup",
+      "summary": "Interview the user, then set up or re-tune a project for Claude Code: a lean CLAUDE.md, rules, permissions, hooks, subagents, project skills and .mcp.json, with unneeded plugins, skills and MCP servers switched off.",
+      "files": [
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "files",
+              "children": [
+                {
+                  "name": "bloated",
+                  "children": [
+                    {
+                      "name": ".mcp.json"
+                    },
+                    {
+                      "name": "CLAUDE.md"
+                    },
+                    {
+                      "name": "package.json"
+                    }
+                  ]
+                },
+                {
+                  "name": "configured",
+                  "children": [
+                    {
+                      "name": ".claude",
+                      "children": [
+                        {
+                          "name": "rules",
+                          "children": [
+                            {
+                              "name": "store.md"
+                            }
+                          ]
+                        },
+                        {
+                          "name": "settings.json"
+                        }
+                      ]
+                    },
+                    {
+                      "name": ".gitignore"
+                    },
+                    {
+                      "name": "CLAUDE.md"
+                    },
+                    {
+                      "name": "go.mod"
+                    }
+                  ]
+                },
+                {
+                  "name": "py-service",
+                  "children": [
+                    {
+                      "name": ".github",
+                      "children": [
+                        {
+                          "name": "workflows",
+                          "children": [
+                            {
+                              "name": "ci.yml"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "src",
+                      "children": [
+                        {
+                          "name": "app",
+                          "children": [
+                            {
+                              "name": "main.py"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "tests",
+                      "children": [
+                        {
+                          "name": "test_main.py"
+                        }
+                      ]
+                    },
+                    {
+                      "name": ".env"
+                    },
+                    {
+                      "name": ".gitignore"
+                    },
+                    {
+                      "name": "README.md"
+                    },
+                    {
+                      "name": "pyproject.toml"
+                    },
+                    {
+                      "name": "uv.lock"
+                    }
+                  ]
+                },
+                {
+                  "name": "static-site",
+                  "children": [
+                    {
+                      "name": "README.md"
+                    },
+                    {
+                      "name": "index.html"
+                    },
+                    {
+                      "name": "style.css"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "evals.json"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "artifacts.md"
+            },
+            {
+              "name": "context.md"
+            },
+            {
+              "name": "interview.md"
+            },
+            {
+              "name": "sources.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "check_setup.py"
+            },
+            {
+              "name": "inventory.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_check_setup.py"
+            },
+            {
+              "name": "test_inventory.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "skill-builder",
+      "summary": "Create a new Claude Code skill, or bring an existing one up to standard, with evals, tests, a changelog and a conformance check.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "templates",
+              "children": [
+                {
+                  "name": "AUDIT.md"
+                },
+                {
+                  "name": "CHANGELOG.md"
+                },
+                {
+                  "name": "SKILL.md"
+                },
+                {
+                  "name": "evals.json"
+                },
+                {
+                  "name": "sources.md"
+                },
+                {
+                  "name": "test_skill_structure.py"
+                },
+                {
+                  "name": "trigger_evals.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "evals.json"
+            },
+            {
+              "name": "trigger_evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "01-update-a-skill.md"
+            },
+            {
+              "name": "README.md"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "description.md"
+            },
+            {
+              "name": "evals.md"
+            },
+            {
+              "name": "patterns.md"
+            },
+            {
+              "name": "provenance.md"
+            },
+            {
+              "name": "sources.md"
+            },
+            {
+              "name": "standard.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "check_skill.py"
+            },
+            {
+              "name": "machine_stamp.py"
+            },
+            {
+              "name": "new_skill.py"
+            },
+            {
+              "name": "package_skill.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "test_check_skill.py"
+            },
+            {
+              "name": "test_machine_stamp.py"
+            },
+            {
+              "name": "test_new_skill.py"
+            },
+            {
+              "name": "test_package_skill.py"
+            },
+            {
+              "name": "test_self.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "transformer-architecture",
+      "summary": "Design, size, implement and debug decoder-only transformer LLMs.",
+      "files": [
+        {
+          "name": "assets",
+          "children": [
+            {
+              "name": "hf-configs",
+              "children": [
+                {
+                  "name": "README.md"
+                },
+                {
+                  "name": "deepseek-v2-lite.json"
+                },
+                {
+                  "name": "deepseek-v3.json"
+                },
+                {
+                  "name": "gemma-3-1b.json"
+                },
+                {
+                  "name": "gpt-oss-20b.json"
+                },
+                {
+                  "name": "mixtral-8x7b.json"
+                },
+                {
+                  "name": "olmo2-7b.json"
+                },
+                {
+                  "name": "olmoe-1b-7b.json"
+                },
+                {
+                  "name": "qwen3-30b-a3b.json"
+                },
+                {
+                  "name": "qwen3-8b.json"
+                }
+              ]
+            },
+            {
+              "name": "architecture_writeup.md"
+            },
+            {
+              "name": "example_training_log.csv"
+            },
+            {
+              "name": "run_plan.md"
+            }
+          ]
+        },
+        {
+          "name": "evals",
+          "children": [
+            {
+              "name": "evals.json"
+            }
+          ]
+        },
+        {
+          "name": "examples",
+          "children": [
+            {
+              "name": "01-sizing-a-single-gpu-model.md"
+            },
+            {
+              "name": "02-reviewing-a-port.md"
+            },
+            {
+              "name": "03-moe-or-dense.md"
+            },
+            {
+              "name": "04-loss-spike-triage.md"
+            },
+            {
+              "name": "05-grpo-answers-getting-longer.md"
+            },
+            {
+              "name": "06-mla-port-decode-mismatch.md"
+            },
+            {
+              "name": "README.md"
+            },
+            {
+              "name": "buggy_port.py"
+            }
+          ]
+        },
+        {
+          "name": "references",
+          "children": [
+            {
+              "name": "papers",
+              "children": [
+                {
+                  "name": "README.md"
+                },
+                {
+                  "name": "attention-sinks.md"
+                },
+                {
+                  "name": "deepseek-v2-mla.md"
+                },
+                {
+                  "name": "deepseek-v3.md"
+                },
+                {
+                  "name": "deepseekmoe.md"
+                },
+                {
+                  "name": "gated-attention.md"
+                },
+                {
+                  "name": "gated-attn-sinks-replication.md"
+                },
+                {
+                  "name": "gated-deltanet.md"
+                },
+                {
+                  "name": "hyper-connections.md"
+                },
+                {
+                  "name": "kimi-linear.md"
+                },
+                {
+                  "name": "muon-moonlight.md"
+                },
+                {
+                  "name": "qwen38-next-design.md"
+                },
+                {
+                  "name": "rl-post-training.md"
+                },
+                {
+                  "name": "rope-to-nope.md"
+                },
+                {
+                  "name": "sparse-attention-nsa-dsa.md"
+                },
+                {
+                  "name": "st-moe.md"
+                },
+                {
+                  "name": "yarn.md"
+                }
+              ]
+            },
+            {
+              "name": "components.md"
+            },
+            {
+              "name": "moe-and-attention-variants.md"
+            },
+            {
+              "name": "post-training.md"
+            },
+            {
+              "name": "reference-configs.md"
+            },
+            {
+              "name": "sizing.md"
+            },
+            {
+              "name": "sources.md"
+            },
+            {
+              "name": "stability.md"
+            }
+          ]
+        },
+        {
+          "name": "scripts",
+          "children": [
+            {
+              "name": "config_budget.py"
+            },
+            {
+              "name": "modern_blocks.py"
+            },
+            {
+              "name": "post_training_losses.py"
+            },
+            {
+              "name": "reference_block.py"
+            },
+            {
+              "name": "residual_probe.py"
+            },
+            {
+              "name": "spike_monitor.py"
+            }
+          ]
+        },
+        {
+          "name": "tests",
+          "children": [
+            {
+              "name": "conftest.py"
+            },
+            {
+              "name": "reference_table.py"
+            },
+            {
+              "name": "test_config_budget.py"
+            },
+            {
+              "name": "test_modern_blocks.py"
+            },
+            {
+              "name": "test_post_training_losses.py"
+            },
+            {
+              "name": "test_reference_block.py"
+            },
+            {
+              "name": "test_reference_table.py"
+            },
+            {
+              "name": "test_residual_probe.py"
+            },
+            {
+              "name": "test_skill_structure.py"
+            },
+            {
+              "name": "test_spike_monitor.py"
+            }
+          ]
+        },
+        {
+          "name": "AUDIT.md"
+        },
+        {
+          "name": "CHANGELOG.md"
+        },
+        {
+          "name": "SKILL.md"
+        },
+        {
+          "name": "pytest.ini"
+        }
+      ]
+    }
+  ]
+}

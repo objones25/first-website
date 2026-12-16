@@ -115,7 +115,7 @@ export default function Home() {
           >
             <span className="text-lg font-medium">Claude Code skills</span>
             <p className="text-sm text-text-muted leading-relaxed mt-1.5 max-w-2xl">
-              Claude Code skills I develop and maintain. Six of them, shown with the output of the scripts they ship.
+              {pageMeta.skills.description}
             </p>
             <span className="mono text-text-muted mt-3 inline-block">See the skills →</span>
           </Link>
