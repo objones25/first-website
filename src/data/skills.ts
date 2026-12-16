@@ -8,8 +8,13 @@ export interface Skill {
   name: string
   // Null when the skill's description could not be read.
   summary: string | null
-  references: number
-  scripts: number
+  files: FileNode[]
+}
+
+// A folder has children; a file does not.
+export interface FileNode {
+  name: string
+  children?: FileNode[]
 }
 
 export interface SkillsData {

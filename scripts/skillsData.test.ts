@@ -65,19 +65,23 @@ test('lists top-level skills by name and leaves out archived and other folders',
   assert.deepEqual(problems, [])
 })
 
-test('counts reference files at any depth and scripts without their tests', t => {
+test('lists a skill\'s files as a tree, folders first', t => {
   const root = repoWith(t, {
     'alpha/SKILL.md': skillMd('A.'),
+    'alpha/AUDIT.md': '',
+    'alpha/scripts/run.py': '',
     'alpha/references/one.md': '',
     'alpha/references/deep/two.md': '',
-    'alpha/scripts/run.py': '',
-    'alpha/scripts/check.sh': '',
-    'alpha/scripts/test_run.py': '',
-    'alpha/scripts/test_matrix.sh': '',
-    'alpha/scripts/requirements.txt': '',
-    'alpha/scripts/tests/fixture.sh': '',
   })
-  assert.deepEqual(readSkills(root).skills, [{ name: 'alpha', summary: 'A.', references: 2, scripts: 3 }])
+  assert.deepEqual(readSkills(root).skills[0].files, [
+    {
+      name: 'references',
+      children: [{ name: 'deep', children: [{ name: 'two.md' }] }, { name: 'one.md' }],
+    },
+    { name: 'scripts', children: [{ name: 'run.py' }] },
+    { name: 'AUDIT.md' },
+    { name: 'SKILL.md' },
+  ])
 })
 
 test('a skill with an unreadable description stays listed and is reported', t => {

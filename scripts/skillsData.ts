@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
-import type { Skill } from '../src/data/skills.ts'
+import type { FileNode, Skill } from '../src/data/skills.ts'
 
 // The first sentence of a SKILL.md description says what the skill does. The
 // rest tells Claude when to load it, which a reader of the site does not need.
@@ -35,20 +35,18 @@ export function readSkills(root: string): { skills: Skill[]; problems: string[] 
     } catch (error) {
       problems.push(`${name}/SKILL.md: ${error instanceof Error ? error.message : String(error)}`)
     }
-    return {
-      name,
-      summary,
-      references: countFiles(join(root, name, 'references'), true, () => true),
-      scripts: countFiles(join(root, name, 'scripts'), false, isScript),
-    }
+    return { name, summary, files: listFiles(join(root, name)) }
   })
   return { skills, problems }
 }
 
-const isScript = (file: string) => /\.(py|sh)$/.test(file) && !/^test_.*\.py$/.test(file)
-
-function countFiles(dir: string, recursive: boolean, matches: (file: string) => boolean): number {
-  if (!existsSync(dir)) return 0
-  return readdirSync(dir, { withFileTypes: true, recursive })
-    .filter(entry => entry.isFile() && matches(entry.name)).length
+// Folders first, then files, each by name.
+function listFiles(dir: string): FileNode[] {
+  const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))
+  return [
+    ...entries
+      .filter(entry => entry.isDirectory())
+      .map(entry => ({ name: entry.name, children: listFiles(join(dir, entry.name)) })),
+    ...entries.filter(entry => !entry.isDirectory()).map(entry => ({ name: entry.name })),
+  ]
 }

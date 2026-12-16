@@ -20,7 +20,7 @@ The first version of approach 1 read the README and stopped the deploy on a form
 
 - A skill is a top-level folder with a `SKILL.md`. `archive/` is skipped because its skills sit one level down.
 - Summary: the first sentence of the `description` in the frontmatter.
-- Counts: files under `references/`, and `.py` and `.sh` files directly in `scripts/` without `test_*.py` files.
+- Files: the folder's file tree, folders first.
 - The commit and its date.
 
 ## When something is wrong
@@ -34,7 +34,7 @@ The first version of approach 1 read the README and stopped the deploy on a form
 
 ## Page
 
-Intro, skill count, date and commit, repository link, install commands, then one alphabetical list. The demos, quotes, audit records and script lists are removed, since each was picked by hand or needed a script to be run.
+Intro, skill count, date and commit, repository link, install commands, then one alphabetical list. Each skill has a closed "Files" listing, and each folder inside it is closed too. File counts were tried first and dropped at the owner's request. The demos, quotes, audit records and script lists are removed, since each was picked by hand or needed a script to be run.
 
 ## Out of scope
 

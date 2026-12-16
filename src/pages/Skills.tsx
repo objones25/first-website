@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SKILLS_REPO, type Skill, type SkillsData } from '@/data/skills'
+import { SKILLS_REPO, type FileNode, type Skill, type SkillsData } from '@/data/skills'
 import skillsJson from '@/data/skills.json'
 import { PageTransition } from '@/components/layout/PageTransition'
 import { ClipReveal, Reveal } from '@/components/motion/Reveal'
@@ -59,11 +59,6 @@ export default function Skills() {
 }
 
 function SkillRow({ skill }: { skill: Skill }) {
-  const counts = [
-    count(skill.references, 'reference'),
-    count(skill.scripts, 'script'),
-  ].filter(Boolean)
-
   return (
     <li className="py-5 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-8">
       <h3 className="min-w-0">
@@ -78,15 +73,47 @@ function SkillRow({ skill }: { skill: Skill }) {
       </h3>
       <div className="min-w-0">
         {skill.summary && <p className="text-text-muted leading-relaxed">{skill.summary}</p>}
-        {counts.length > 0 && <p className="mono mt-2 text-text-dim">{counts.join(' · ')}</p>}
+        <details className="mt-1">
+          <FoldSummary label="Files" of={skill.name} />
+          <FileList nodes={skill.files} />
+        </details>
       </div>
     </li>
   )
 }
 
-function count(n: number, noun: string): string {
-  if (n === 0) return ''
-  return `${n} ${noun}${n === 1 ? '' : 's'}`
+// Every folder is its own closed <details>, so opening a skill shows only its
+// top level.
+function FileList({ nodes }: { nodes: FileNode[] }) {
+  return (
+    <ul className="mono ml-1 border-l border-border pl-4 text-text-muted">
+      {nodes.map(node => (
+        <li key={node.name}>
+          {node.children ? (
+            <details>
+              <FoldSummary label={`${node.name}/`} />
+              <FileList nodes={node.children} />
+            </details>
+          ) : (
+            <span className="block break-all py-1">{node.name}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function FoldSummary({ label, of }: { label: string; of?: string }) {
+  return (
+    <summary className="mono flex min-h-11 cursor-pointer items-center gap-2 text-text-muted hover:text-text transition-colors duration-200">
+      <span aria-hidden="true" className="[details[open]>summary>&]:hidden">+</span>
+      <span aria-hidden="true" className="hidden [details[open]>summary>&]:inline">−</span>
+      <span className="min-w-0 break-all">
+        {label}
+        {of && <span className="sr-only"> in {of}</span>}
+      </span>
+    </summary>
+  )
 }
 
 function CodeBlock({ text, prompt = false, copyLabel }: { text: string; prompt?: boolean; copyLabel: string }) {
