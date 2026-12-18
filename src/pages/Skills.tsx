@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import Markdown, { type Components } from 'react-markdown'
 import { MARKETPLACE, SKILLS_REPO, type FileNode, type Hook, type Plugin, type Rule, type Skill, type SkillsData } from '@/data/skills'
 import skillsJson from '@/data/skills.json'
 import { PageTransition } from '@/components/layout/PageTransition'
@@ -73,7 +74,7 @@ function PluginSection({ plugin }: { plugin: Plugin }) {
         </PartList>
       )}
       {plugin.hooks.length > 0 && (
-        <PartList label="Hooks" note="Claude Code runs these on the events shown, whatever Claude decides.">
+        <PartList label="Hooks" note="Claude Code runs these itself at set points, whatever Claude decides.">
           {plugin.hooks.map(hook => (
             <HookRow key={hook.path} hook={hook} />
           ))}
@@ -121,13 +122,21 @@ function HookRow({ hook }: { hook: Hook }) {
       <h4 className="min-w-0">
         <PartLink href={fileLink(hook.path)} name={hook.name} />
       </h4>
-      <ul className="mono min-w-0 text-text-muted">
-        {hook.events.map(event => (
-          <li key={event} className="break-all py-0.5">{event}</li>
-        ))}
-      </ul>
+      <div className="min-w-0">
+        {hook.summary && <p className="text-text-muted leading-relaxed">{hook.summary}</p>}
+      </div>
     </li>
   )
+}
+
+// Rule files are written as markdown: short headings, bullet lists, inline code.
+const RULE_MARKDOWN: Components = {
+  h2: ({ children }) => <h5 className="mt-4 font-medium text-text">{children}</h5>,
+  h3: ({ children }) => <h6 className="mt-3 font-medium text-text">{children}</h6>,
+  p: ({ children }) => <p className="mt-2 leading-relaxed">{children}</p>,
+  ul: ({ children }) => <ul className="mt-2 list-disc space-y-1 pl-5">{children}</ul>,
+  ol: ({ children }) => <ol className="mt-2 list-decimal space-y-1 pl-5">{children}</ol>,
+  code: ({ children }) => <code className="mono break-words text-text">{children}</code>,
 }
 
 function RuleRow({ rule }: { rule: Rule }) {
@@ -138,9 +147,12 @@ function RuleRow({ rule }: { rule: Rule }) {
       </h4>
       <div className="min-w-0">
         {rule.title && <p className="text-text-muted leading-relaxed">{rule.title}</p>}
-        <p className="mono mt-1 break-all text-text-muted">
-          {rule.paths ? `With matching files: ${rule.paths.join(', ')}` : 'Every session'}
-        </p>
+        <details className="mt-1">
+          <FoldSummary label="Text" of={rule.name} />
+          <div className="mb-2 border-l border-border pl-4 text-text-muted">
+            <Markdown components={RULE_MARKDOWN}>{rule.text}</Markdown>
+          </div>
+        </details>
       </div>
     </li>
   )

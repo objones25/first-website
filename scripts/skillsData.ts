@@ -58,7 +58,7 @@ export function readPlugins(root: string): { plugins: Plugin[]; problems: string
       path,
       skills: readSkills(root, posix.join(path, 'skills'), problems),
       hooks: readHooks(root, path, problems),
-      rules: readRules(root, path, problems),
+      rules: readRules(root, path),
     })
   }
   return { plugins, problems }
@@ -112,29 +112,37 @@ function readSkills(root: string, skillsDir: string, problems: string[]): Skill[
 
 const PLUGIN_ROOT = '${CLAUDE_PLUGIN_ROOT}/'
 
-// hooks/hooks.json is the file Claude Code loads, so it says which hooks run and
-// when. A command hook names its script as the command or one of its arguments,
+// The first line of a script's module docstring says what the hook does. Some
+// start with how the hook is wired, as in 'PreToolUse hook (matcher "Bash"): ',
+// which a reader of the site does not need.
+export function hookSummaryFrom(script: string): string {
+  const docstring = /^(?:\s*#[^\n]*\n|\s)*("""|''')\s*([^\n]*?)\s*(?:\n|\1)/.exec(script)
+  const line = docstring?.[2]
+  if (!line) throw new Error('no docstring')
+  const text = line.replace(/^\w+ hook(?: \([^)]*\))?: /, '')
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
+// hooks/hooks.json is the file Claude Code loads, so it says which hooks run. A
+// command hook names its script as the command or one of its arguments,
 // starting with ${CLAUDE_PLUGIN_ROOT}.
 function readHooks(root: string, pluginPath: string, problems: string[]): Hook[] {
   const file = posix.join(pluginPath, 'hooks', 'hooks.json')
   if (!existsSync(join(root, file))) return []
 
-  const hooks = new Map<string, Hook>()
+  const scripts: string[] = []
   try {
     const events = (JSON.parse(readFileSync(join(root, file), 'utf8')) as { hooks?: unknown }).hooks ?? {}
     if (typeof events !== 'object' || events === null || Array.isArray(events)) throw new Error('"hooks" is not an object')
     for (const [event, groups] of Object.entries(events)) {
       if (!Array.isArray(groups)) throw new Error(`${event} is not a list`)
       for (const group of groups) {
-        const label = typeof group?.matcher === 'string' && group.matcher !== '' ? `${event}: ${group.matcher}` : event
         for (const hook of Array.isArray(group?.hooks) ? group.hooks : []) {
           const words = [hook?.command, ...(Array.isArray(hook?.args) ? hook.args : [])]
           const script = words.find((word): word is string => typeof word === 'string' && word.startsWith(PLUGIN_ROOT))
           if (script === undefined) continue
           const path = posix.join(pluginPath, script.slice(PLUGIN_ROOT.length))
-          const entry = hooks.get(path) ?? { name: posix.basename(path).replace(/\.[^.]+$/, ''), path, events: [] }
-          if (!entry.events.includes(label)) entry.events.push(label)
-          hooks.set(path, entry)
+          if (!scripts.includes(path)) scripts.push(path)
         }
       }
     }
@@ -142,13 +150,21 @@ function readHooks(root: string, pluginPath: string, problems: string[]): Hook[]
     problems.push(`${file}: ${error instanceof Error ? error.message : String(error)}`)
     return []
   }
-  return [...hooks.values()]
+
+  return scripts.map(path => {
+    let summary: string | null = null
+    try {
+      summary = hookSummaryFrom(readFileSync(join(root, path), 'utf8'))
+    } catch (error) {
+      problems.push(`${path}: ${error instanceof Error ? error.message : String(error)}`)
+    }
+    return { name: posix.basename(path).replace(/\.[^.]+$/, ''), path, summary }
+  })
 }
 
 // Rules are not a plugin feature: the repository's install-rules skill copies
-// rules/*.md into ~/.claude/rules. A rule whose frontmatter has `paths` loads
-// only with matching files; the others load in every session.
-function readRules(root: string, pluginPath: string, problems: string[]): Rule[] {
+// rules/*.md into ~/.claude/rules.
+function readRules(root: string, pluginPath: string): Rule[] {
   const dir = posix.join(pluginPath, 'rules')
   if (!existsSync(join(root, dir))) return []
   return readdirSync(join(root, dir), { withFileTypes: true })
@@ -157,18 +173,14 @@ function readRules(root: string, pluginPath: string, problems: string[]): Rule[]
     .sort()
     .map(fileName => {
       const path = posix.join(dir, fileName)
-      const text = readFileSync(join(root, path), 'utf8')
-      let paths: string[] | null = null
-      if (FRONTMATTER.test(text)) {
-        try {
-          const patterns = frontmatterOf(text).paths
-          if (Array.isArray(patterns) && patterns.every(p => typeof p === 'string') && patterns.length > 0) paths = patterns
-        } catch (error) {
-          problems.push(`${path}: ${error instanceof Error ? error.message : String(error)}`)
-        }
+      const markdown = readFileSync(join(root, path), 'utf8').replace(FRONTMATTER, '').trim()
+      const heading = /^# (.+)(?:\r?\n|$)/.exec(markdown)
+      return {
+        name: fileName.replace(/\.md$/, ''),
+        title: heading ? heading[1].trim() : null,
+        path,
+        text: heading ? markdown.slice(heading[0].length).trim() : markdown,
       }
-      const title = /^# (.+)$/m.exec(text.replace(FRONTMATTER, ''))?.[1].trim() ?? null
-      return { name: fileName.replace(/\.md$/, ''), title, path, paths }
     })
 }
 

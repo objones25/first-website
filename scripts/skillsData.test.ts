@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { TestContext } from 'node:test'
-import { isUserOnly, readPlugins, summaryFrom } from './skillsData.ts'
+import { hookSummaryFrom, isUserOnly, readPlugins, summaryFrom } from './skillsData.ts'
 
 function repoWith(t: TestContext, files: Record<string, string>): string {
   const root = mkdtempSync(join(tmpdir(), 'skills-test-'))
@@ -169,26 +169,42 @@ const hooksJson = JSON.stringify({
   hooks: {
     PreToolUse: [
       { matcher: 'Bash', hooks: [{ type: 'command', command: 'python3', args: ['${CLAUDE_PLUGIN_ROOT}/hooks/guard.py'] }] },
-      { matcher: 'Edit|Write', hooks: [{ type: 'command', command: 'python3', args: ['${CLAUDE_PLUGIN_ROOT}/hooks/guard.py'] }] },
     ],
     Stop: [
       { hooks: [{ type: 'command', command: 'python3', args: ['${CLAUDE_PLUGIN_ROOT}/hooks/guard.py'] }] },
-      { hooks: [{ type: 'command', command: '${CLAUDE_PLUGIN_ROOT}/skills/s/hooks/index.sh' }] },
+      { hooks: [{ type: 'command', command: 'python3', args: ['${CLAUDE_PLUGIN_ROOT}/skills/s/hooks/index.py'] }] },
+      { hooks: [{ type: 'command', command: '${CLAUDE_PLUGIN_ROOT}/hooks/plain.sh' }] },
     ],
   },
 })
 
-test('hooks come from hooks.json, one per script, with each event that runs it', t => {
+test('a hook summary is the first line of the script docstring, without the wiring prefix', () => {
+  assert.equal(hookSummaryFrom('"""PreToolUse hook (matcher "Bash"): guard git branches.\n\nMore."""\n'), 'Guard git branches.')
+  assert.equal(hookSummaryFrom('#!/usr/bin/env python3\n"""Stop hook: flag weakened tests."""\n'), 'Flag weakened tests.')
+  assert.equal(hookSummaryFrom("'''Claude Code hook that flags AI-sounding prose.'''\n"), 'Claude Code hook that flags AI-sounding prose.')
+  assert.equal(hookSummaryFrom('"""\nSessionStart hook: list the scripts.\n"""\n'), 'List the scripts.')
+})
+
+test('a script with no docstring has no hook summary', () => {
+  assert.throws(() => hookSummaryFrom('import sys\n'), /no docstring/)
+})
+
+test('hooks are the scripts hooks.json runs, once each, in order, with their summaries', t => {
   const root = repoWith(t, {
     '.claude-plugin/marketplace.json': marketplace([local('core')]),
     'plugins/core/hooks/hooks.json': hooksJson,
+    'plugins/core/hooks/guard.py': '"""PreToolUse hook (matcher "Bash"): guard git."""\n',
+    'plugins/core/skills/s/hooks/index.py': '"""SessionStart hook: list scripts."""\n',
+    'plugins/core/hooks/plain.sh': 'echo hi\n',
   })
   const { plugins, problems } = readPlugins(root)
   assert.deepEqual(plugins[0].hooks, [
-    { name: 'guard', path: 'plugins/core/hooks/guard.py', events: ['PreToolUse: Bash', 'PreToolUse: Edit|Write', 'Stop'] },
-    { name: 'index', path: 'plugins/core/skills/s/hooks/index.sh', events: ['Stop'] },
+    { name: 'guard', path: 'plugins/core/hooks/guard.py', summary: 'Guard git.' },
+    { name: 'index', path: 'plugins/core/skills/s/hooks/index.py', summary: 'List scripts.' },
+    { name: 'plain', path: 'plugins/core/hooks/plain.sh', summary: null },
   ])
-  assert.deepEqual(problems, [])
+  assert.equal(problems.length, 1)
+  assert.match(problems[0], /^plugins\/core\/hooks\/plain\.sh: /)
 })
 
 test('a plugin without hooks.json has no hooks', t => {
@@ -206,19 +222,19 @@ test('a hooks.json that cannot be read is reported and the plugin is still liste
   assert.match(problems[0], /^plugins\/core\/hooks\/hooks\.json: /)
 })
 
-test('rules are the markdown files in rules/, with their title and where they load', t => {
+test('rules are the markdown files in rules/, with their title and text', t => {
   const root = repoWith(t, {
     '.claude-plugin/marketplace.json': marketplace([local('core')]),
     'plugins/core/rules/writing.md': '# Writing\n\nPlain words.\n',
-    'plugins/core/rules/python.md': '---\npaths:\n  - "**/*.py"\n  - "**/pyproject.toml"\n---\n\n# Python\n',
+    'plugins/core/rules/python.md': '---\npaths:\n  - "**/*.py"\n---\n\n# Python\n\n- Type every signature.\n- Use uv.\n',
     'plugins/core/rules/untitled.md': 'No heading.\n',
     'plugins/core/rules/notes.txt': 'not a rule',
   })
   const { plugins, problems } = readPlugins(root)
   assert.deepEqual(plugins[0].rules, [
-    { name: 'python', title: 'Python', path: 'plugins/core/rules/python.md', paths: ['**/*.py', '**/pyproject.toml'] },
-    { name: 'untitled', title: null, path: 'plugins/core/rules/untitled.md', paths: null },
-    { name: 'writing', title: 'Writing', path: 'plugins/core/rules/writing.md', paths: null },
+    { name: 'python', title: 'Python', path: 'plugins/core/rules/python.md', text: '- Type every signature.\n- Use uv.' },
+    { name: 'untitled', title: null, path: 'plugins/core/rules/untitled.md', text: 'No heading.' },
+    { name: 'writing', title: 'Writing', path: 'plugins/core/rules/writing.md', text: 'Plain words.' },
   ])
   assert.deepEqual(problems, [])
 })

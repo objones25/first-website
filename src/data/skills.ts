@@ -19,12 +19,12 @@ export interface Plugin {
   rules: Rule[]
 }
 
-// One script that the plugin's hooks/hooks.json runs, and each event (with its
-// matcher, when there is one) that runs it, as in 'PreToolUse: Bash'.
+// One script that the plugin's hooks/hooks.json runs.
 export interface Hook {
   name: string
   path: string
-  events: string[]
+  // What it does, from the script's docstring; null when it has none.
+  summary: string | null
 }
 
 // A markdown file in the plugin's rules/ folder.
@@ -33,8 +33,8 @@ export interface Rule {
   // The first heading; null when the file has none.
   title: string | null
   path: string
-  // The frontmatter's paths patterns; null when it loads in every session.
-  paths: string[] | null
+  // The markdown after the frontmatter and the first heading.
+  text: string
 }
 
 export interface Skill {
