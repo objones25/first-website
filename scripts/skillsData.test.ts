@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { TestContext } from 'node:test'
-import { readSkills, summaryFrom } from './skillsData.ts'
+import { isUserOnly, readPlugins, summaryFrom } from './skillsData.ts'
 
 function repoWith(t: TestContext, files: Record<string, string>): string {
   const root = mkdtempSync(join(tmpdir(), 'skills-test-'))
@@ -52,28 +52,87 @@ for (const [problem, text] of [
   })
 }
 
-test('lists top-level skills by name and leaves out archived and other folders', t => {
+const marketplace = (plugins: unknown[]) => JSON.stringify({ name: 'mk', plugins })
+const local = (name: string, description = `${name} plugin.`) => ({ name, source: `./plugins/${name}`, description })
+
+test('a skill can be marked as started only by the user', () => {
+  assert.equal(isUserOnly(`---\nname: x\ndescription: D.\ndisable-model-invocation: true\n---\n`), true)
+  assert.equal(isUserOnly(skillMd('D.')), false)
+})
+
+test('plugins come from the marketplace file, in its order, with their skills by name', t => {
   const root = repoWith(t, {
-    'zeta/SKILL.md': skillMd('Z.'),
-    'alpha/SKILL.md': skillMd('A.'),
+    '.claude-plugin/marketplace.json': marketplace([local('zcore'), local('aml')]),
+    'plugins/zcore/skills/zeta/SKILL.md': skillMd('Z.'),
+    'plugins/zcore/skills/alpha/SKILL.md': skillMd('A.'),
+    'plugins/zcore/hooks/hooks.json': '{}',
+    'plugins/aml/skills/torch/SKILL.md': skillMd('T.'),
     'archive/old/SKILL.md': skillMd('Old.'),
-    'hooks/README.md': 'hooks',
-    'README.md': 'not a skill',
+    'plugins/unlisted/skills/x/SKILL.md': skillMd('X.'),
   })
-  const { skills, problems } = readSkills(root)
-  assert.deepEqual(skills.map(s => s.name), ['alpha', 'zeta'])
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(
+    plugins.map(p => [p.name, p.description, p.path, p.skills.map(s => [s.name, s.path])]),
+    [
+      ['zcore', 'zcore plugin.', 'plugins/zcore', [['alpha', 'plugins/zcore/skills/alpha'], ['zeta', 'plugins/zcore/skills/zeta']]],
+      ['aml', 'aml plugin.', 'plugins/aml', [['torch', 'plugins/aml/skills/torch']]],
+    ],
+  )
   assert.deepEqual(problems, [])
+})
+
+test('a plugin with no skills folder is listed with no skills', t => {
+  const root = repoWith(t, {
+    '.claude-plugin/marketplace.json': marketplace([local('hooksonly'), local('core')]),
+    'plugins/hooksonly/hooks/hooks.json': '{}',
+    'plugins/core/skills/a/SKILL.md': skillMd('A.'),
+  })
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins.map(p => [p.name, p.skills.length]), [['hooksonly', 0], ['core', 1]])
+  assert.deepEqual(problems, [])
+})
+
+test('a plugin hosted elsewhere is listed without skills and reported', t => {
+  const root = repoWith(t, {
+    '.claude-plugin/marketplace.json': marketplace([{ name: 'far', source: { source: 'github', repo: 'a/b' }, description: 'Far.' }, local('core')]),
+    'plugins/core/skills/a/SKILL.md': skillMd('A.'),
+  })
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins.map(p => [p.name, p.path, p.description, p.skills.length]), [['far', null, 'Far.', 0], ['core', 'plugins/core', 'core plugin.', 1]])
+  assert.equal(problems.length, 1)
+  assert.match(problems[0], /^far: /)
+})
+
+test('a plugin source outside the repository is reported, not read', t => {
+  const root = repoWith(t, {
+    '.claude-plugin/marketplace.json': marketplace([{ name: 'out', source: '../elsewhere' }, local('core')]),
+    'plugins/core/skills/a/SKILL.md': skillMd('A.'),
+  })
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins.map(p => [p.name, p.skills.length]), [['out', 0], ['core', 1]])
+  assert.match(problems[0], /^out: /)
+})
+
+test('a plugin entry without a name is skipped and reported', t => {
+  const root = repoWith(t, {
+    '.claude-plugin/marketplace.json': marketplace([{ source: './plugins/x' }, local('core')]),
+    'plugins/core/skills/a/SKILL.md': skillMd('A.'),
+  })
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins.map(p => p.name), ['core'])
+  assert.equal(problems.length, 1)
 })
 
 test('lists a skill\'s files as a tree, folders first', t => {
   const root = repoWith(t, {
-    'alpha/SKILL.md': skillMd('A.'),
-    'alpha/AUDIT.md': '',
-    'alpha/scripts/run.py': '',
-    'alpha/references/one.md': '',
-    'alpha/references/deep/two.md': '',
+    '.claude-plugin/marketplace.json': marketplace([local('core')]),
+    'plugins/core/skills/alpha/SKILL.md': skillMd('A.'),
+    'plugins/core/skills/alpha/AUDIT.md': '',
+    'plugins/core/skills/alpha/scripts/run.py': '',
+    'plugins/core/skills/alpha/references/one.md': '',
+    'plugins/core/skills/alpha/references/deep/two.md': '',
   })
-  assert.deepEqual(readSkills(root).skills[0].files, [
+  assert.deepEqual(readPlugins(root).plugins[0].skills[0].files, [
     {
       name: 'references',
       children: [{ name: 'deep', children: [{ name: 'two.md' }] }, { name: 'one.md' }],
@@ -86,15 +145,80 @@ test('lists a skill\'s files as a tree, folders first', t => {
 
 test('a skill with an unreadable description stays listed and is reported', t => {
   const root = repoWith(t, {
-    'broken/SKILL.md': '# No frontmatter\n',
-    'fine/SKILL.md': skillMd('Fine.'),
+    '.claude-plugin/marketplace.json': marketplace([local('core')]),
+    'plugins/core/skills/broken/SKILL.md': '# No frontmatter\n',
+    'plugins/core/skills/fine/SKILL.md': skillMd('Fine.'),
   })
-  const { skills, problems } = readSkills(root)
-  assert.deepEqual(skills.map(s => [s.name, s.summary]), [['broken', null], ['fine', 'Fine.']])
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins[0].skills.map(s => [s.name, s.summary, s.userOnly]), [['broken', null, false], ['fine', 'Fine.', false]])
   assert.equal(problems.length, 1)
-  assert.match(problems[0], /^broken\/SKILL\.md: /)
+  assert.match(problems[0], /^plugins\/core\/skills\/broken\/SKILL\.md: /)
 })
 
-test('a repository with no skills is an error', t => {
-  assert.throws(() => readSkills(repoWith(t, { 'README.md': 'empty' })), /no skills/)
+for (const [problem, files] of [
+  ['no marketplace file', { 'README.md': 'empty' }],
+  ['a marketplace file that is not JSON', { '.claude-plugin/marketplace.json': '{' }],
+  ['a marketplace file with no plugins', { '.claude-plugin/marketplace.json': marketplace([]) }],
+] as const) {
+  test(`${problem} is an error`, t => {
+    assert.throws(() => readPlugins(repoWith(t, files)), /marketplace/)
+  })
+}
+
+const hooksJson = JSON.stringify({
+  hooks: {
+    PreToolUse: [
+      { matcher: 'Bash', hooks: [{ type: 'command', command: 'python3', args: ['${CLAUDE_PLUGIN_ROOT}/hooks/guard.py'] }] },
+      { matcher: 'Edit|Write', hooks: [{ type: 'command', command: 'python3', args: ['${CLAUDE_PLUGIN_ROOT}/hooks/guard.py'] }] },
+    ],
+    Stop: [
+      { hooks: [{ type: 'command', command: 'python3', args: ['${CLAUDE_PLUGIN_ROOT}/hooks/guard.py'] }] },
+      { hooks: [{ type: 'command', command: '${CLAUDE_PLUGIN_ROOT}/skills/s/hooks/index.sh' }] },
+    ],
+  },
+})
+
+test('hooks come from hooks.json, one per script, with each event that runs it', t => {
+  const root = repoWith(t, {
+    '.claude-plugin/marketplace.json': marketplace([local('core')]),
+    'plugins/core/hooks/hooks.json': hooksJson,
+  })
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins[0].hooks, [
+    { name: 'guard', path: 'plugins/core/hooks/guard.py', events: ['PreToolUse: Bash', 'PreToolUse: Edit|Write', 'Stop'] },
+    { name: 'index', path: 'plugins/core/skills/s/hooks/index.sh', events: ['Stop'] },
+  ])
+  assert.deepEqual(problems, [])
+})
+
+test('a plugin without hooks.json has no hooks', t => {
+  const root = repoWith(t, { '.claude-plugin/marketplace.json': marketplace([local('core')]) })
+  assert.deepEqual(readPlugins(root).plugins[0].hooks, [])
+})
+
+test('a hooks.json that cannot be read is reported and the plugin is still listed', t => {
+  const root = repoWith(t, {
+    '.claude-plugin/marketplace.json': marketplace([local('core')]),
+    'plugins/core/hooks/hooks.json': '{',
+  })
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins[0].hooks, [])
+  assert.match(problems[0], /^plugins\/core\/hooks\/hooks\.json: /)
+})
+
+test('rules are the markdown files in rules/, with their title and where they load', t => {
+  const root = repoWith(t, {
+    '.claude-plugin/marketplace.json': marketplace([local('core')]),
+    'plugins/core/rules/writing.md': '# Writing\n\nPlain words.\n',
+    'plugins/core/rules/python.md': '---\npaths:\n  - "**/*.py"\n  - "**/pyproject.toml"\n---\n\n# Python\n',
+    'plugins/core/rules/untitled.md': 'No heading.\n',
+    'plugins/core/rules/notes.txt': 'not a rule',
+  })
+  const { plugins, problems } = readPlugins(root)
+  assert.deepEqual(plugins[0].rules, [
+    { name: 'python', title: 'Python', path: 'plugins/core/rules/python.md', paths: ['**/*.py', '**/pyproject.toml'] },
+    { name: 'untitled', title: null, path: 'plugins/core/rules/untitled.md', paths: null },
+    { name: 'writing', title: 'Writing', path: 'plugins/core/rules/writing.md', paths: null },
+  ])
+  assert.deepEqual(problems, [])
 })
