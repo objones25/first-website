@@ -10,7 +10,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { SKILLS_REPO, type SkillsData } from '../src/data/skills.ts'
-import { readSkills } from './skillsData.ts'
+import { readPlugins } from './skillsData.ts'
 
 const OUTPUT = join(import.meta.dirname, '..', 'src', 'data', 'skills.json')
 const GIT_TIMEOUT_MS = 60_000
@@ -23,15 +23,16 @@ function git(...args: string[]): string {
   }).trim()
 }
 
-const clone = mkdtempSync(join(tmpdir(), 'my-skills-'))
+const clone = mkdtempSync(join(tmpdir(), 'skills-repo-'))
 try {
   git('clone', '--quiet', '--depth', '1', SKILLS_REPO, clone)
-  const { skills, problems } = readSkills(clone)
+  const { plugins, problems } = readPlugins(clone)
   const [commit, commitDate] = git('-C', clone, 'log', '-1', '--format=%H %cs').split(' ')
 
-  const data: SkillsData = { commit: commit.slice(0, 7), commitDate, skills }
+  const data: SkillsData = { commit: commit.slice(0, 7), commitDate, plugins }
   writeFileSync(OUTPUT, JSON.stringify(data, null, 2) + '\n')
-  console.log(`${skills.length} skills at ${data.commit} (${commitDate})`)
+  const skillCount = plugins.reduce((n, plugin) => n + plugin.skills.length, 0)
+  console.log(`${plugins.length} plugins, ${skillCount} skills at ${data.commit} (${commitDate})`)
 
   for (const problem of problems) console.error(problem)
   if (problems.length > 0) process.exitCode = 1

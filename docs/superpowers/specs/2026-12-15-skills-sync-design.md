@@ -43,3 +43,13 @@ The hooks in the skills repository, and edits to its README.
 ## Known limits
 
 GitHub can delay or drop scheduled runs, and turns them off in a public repository after 60 days without activity. A normal deploy still reads the latest skills.
+
+## Revision of 2026-12-18: plugins
+
+The repository was renamed `objones25/claude-code-toolkit` and became a Claude Code plugin marketplace, with skills under `plugins/<plugin>/skills/`. The script found no top-level skills and the deploy fell back to the committed data. Approved by the owner on 2026-12-18:
+
+- The plugin list is `.claude-plugin/marketplace.json`, in its order, so plugins can be added or removed without a change to the site. A plugin whose source is not a folder in the repository is listed with its install command and reported.
+- Each plugin gets a section with its description, its `/plugin install` command, and its skills, hooks and rules. Skills marked `disable-model-invocation` are labelled "Run by hand".
+- Hooks come from `hooks/hooks.json`, one row per script, with the first line of the script's docstring as its summary (a wiring prefix such as `Stop hook: ` is dropped). Rules come from `rules/*.md`: the first heading, and the text in a closed block rendered as markdown. The owner asked on 2026-12-18 for what each does, not events, matchers or `paths` patterns, which were in the first version of this revision.
+- A `hooks.json` that cannot be read, or a hook script with no docstring, is reported (exit 1) and the rest is listed. A missing or empty marketplace file is an error and the committed data is used.
+- Not shown: agents. Hook summaries depend on each script starting with a one-line docstring, a convention for the skills repository that nothing there enforces.
