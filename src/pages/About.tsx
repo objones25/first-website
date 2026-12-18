@@ -57,9 +57,12 @@ export default function About() {
           <Reveal delay={0.16}>
             <h2 className="section-label mb-4">// Coursework and teaching</h2>
             <div className="space-y-8 max-w-2xl">
-              {profile.terms.map(({ term, courses }) => (
+              {profile.terms.map(({ term, gpa, courses }) => (
                 <div key={term}>
-                  <h3 className="mono text-text-muted mb-2">{term}</h3>
+                  <h3 className="mono text-text-muted mb-2">
+                    {term}
+                    {gpa && <> · GPA {gpa}</>}
+                  </h3>
                   <ul className="divide-y divide-border border-t border-border">
                     {courses.map(course => (
                       <li
@@ -69,6 +72,9 @@ export default function About() {
                         <span className="mono text-text">{course.code}</span>
                         <span className="text-text-muted">{course.title}</span>
                         <span>
+                          {course.grade && (
+                            <span className="mono text-text" aria-label={`Grade ${course.grade}`}>{course.grade}</span>
+                          )}
                           {course.role === 'TA' && (
                             <span className="mono inline-block border border-accent px-2 py-0.5">TA</span>
                           )}

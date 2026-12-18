@@ -7,9 +7,13 @@ export interface Course {
   code: string
   title: string
   role: 'Student' | 'TA'
+  // Final grade from the transcript; absent until the term's grades are out.
+  grade?: string
 }
 export interface Term {
   term: string
+  // Term GPA from the transcript, e.g. '4.00'.
+  gpa?: string
   courses: Course[]
 }
 
@@ -35,10 +39,11 @@ export const profile = {
   terms: [
     {
       term: 'Fall 2026',
+      gpa: '4.00',
       courses: [
-        { code: 'CMPSC 291A', title: 'Information Retrieval', role: 'Student' },
-        { code: 'CMPSC 291K', title: 'Robot Learning', role: 'Student' },
-        { code: 'CMPSC 279', title: 'Advanced Topics in Security', role: 'Student' },
+        { code: 'CMPSC 291A', title: 'Information Retrieval', role: 'Student', grade: 'A' },
+        { code: 'CMPSC 291K', title: 'Robot Learning', role: 'Student', grade: 'A+' },
+        { code: 'CMPSC 279', title: 'Advanced Topics in Security', role: 'Student', grade: 'A' },
         { code: 'MATH 34B', title: 'Differential and Integral Calculus with Applications', role: 'TA' },
       ],
     },
