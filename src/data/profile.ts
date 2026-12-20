@@ -22,7 +22,7 @@ export const profile = {
   lead: "CS master's student at UC Santa Barbara working on reinforcement learning and robot learning.",
   availability: 'Open to summer 2027 internships',
   location: 'Santa Barbara, CA',
-  email: 'owenbeckettjones@gmail.com',
+  email: 'objones@ucsb.edu',
   links: [
     { label: 'GitHub', href: 'https://github.com/objones25' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/owenbeckettjones/' },

@@ -17,6 +17,8 @@ Frontend (run from repo root):
 - `npm run skills` — rewrites `src/data/skills.json` from the skills repository on GitHub. Exits 1 if a plugin, skill, hooks file or rule could not be read.
 - `npm run og` — redraws the share images in `public/og/` with a local headless Chrome. Run by hand, commit the PNGs.
 
+`npm run cv` builds `cv/cv.tex` into `public/owen-jones-cv.pdf` (`scripts/build-cv.ts`). It needs MacTeX and poppler. It copies the PDF only when it is one page and `checkCv` (`scripts/cvCheck.ts`, tested by `npm test`) finds no phone number, no run of seven or more digits and no email other than objones@ucsb.edu; otherwise it exits 1 and leaves the last PDF in place. Run it by hand and commit the PDF.
+
 The frontend has **no lint script and no component test runner** (no eslint/prettier/vitest/jest at the root), so don't assume `npm run lint`. The workers have their own tests; see below. `.github/workflows/ci.yml` runs the site typecheck, tests and build and the worker typecheck and tests on every branch push and pull request.
 
 Workers (`workers/` is one npm workspace: one `package.json`, one lockfile, shared code in `workers/shared/`):
@@ -65,7 +67,8 @@ Path alias `@/*` → `src/*` is configured in both `vite.config.ts` and `tsconfi
 
 ## Content rules
 
-- Copy states only facts the owner has supplied. They live in `src/data/profile.ts` and the project entries in `src/data/projects.ts`; do not invent claims, numbers, dates or courses. The owner's email is `profile.email`; never write the address elsewhere.
+- Copy states only facts the owner has supplied. They live in `src/data/profile.ts` and the project entries in `src/data/projects.ts`; do not invent claims, numbers, dates or courses. The owner's email is `profile.email` (objones@ucsb.edu); never write the address elsewhere, except in `cv/cv.tex`, which LaTeX cannot read it from. Never put the owner's personal Gmail or phone number anywhere in the repo.
+- The CV (`cv/cv.tex`) states the same facts as the site. When one changes, check the other, then run `npm run cv`.
 - Placeholder or example text lives only in `src/data/projectTemplate.ts`, which the production build does not include. Never copy it into a real project entry. (Placeholder pictures are a separate case, below.)
 - `src/data/skills.json` is written by `npm run skills`; do not edit it by hand. To change a skill's text, change its `SKILL.md` in the skills repository; to add a plugin, list it in that repository's `marketplace.json`.
 - Taglines are 140 characters or fewer.
