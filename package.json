@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"prerender/*.test.ts\" \"scripts/*.test.ts\"",
     "og": "node scripts/og-images.ts",
-    "skills": "node scripts/sync-skills.ts"
+    "skills": "node scripts/sync-skills.ts",
+    "cv": "node scripts/build-cv.ts"
   },
   "keywords": [],
   "author": "Owen Jones",
