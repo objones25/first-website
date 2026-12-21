@@ -136,8 +136,8 @@ export const projects: Project[] = [
     year: '2026',
     tags: ['Robotics', 'Imitation Learning'],
     status: 'active',
-    thumb: { placeholder: 'Photo of the printed follower arm.' },
-    images: [{ placeholder: 'Photo of the printed follower arm.' }],
+    thumb: { src: '/projects/so101-arm/build-06-gripper-front.jpg', alt: 'The pink 3D-printed follower arm, partly assembled, on a desk' },
+    images: [{ src: '/projects/so101-arm/build-06-gripper-front.jpg', alt: 'The pink 3D-printed follower arm, partly assembled, on a desk with loose screws and a screwdriver', caption: 'The printed follower arm during assembly.' }],
     overview: 'In progress. The follower arm is printed and the leader arm is next. The plan is teleoperation first, then a recorded demonstration dataset, then an imitation-learning policy with a success rate measured over repeated trials, including the failures. This page will be filled in as each step produces something to show.',
     credits: [
       { label: 'SO-ARM100', href: 'https://github.com/TheRobotStudio/SO-ARM100', note: 'The open-hardware arm design.' },

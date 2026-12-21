@@ -22,14 +22,14 @@ export const profile = {
   lead: "CS master's student at UC Santa Barbara working on reinforcement learning and robot learning.",
   availability: 'Open to summer 2027 internships',
   location: 'Santa Barbara, CA',
-  email: 'owenbeckettjones@gmail.com',
+  email: 'objones@ucsb.edu',
   links: [
     { label: 'GitHub', href: 'https://github.com/objones25' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/owenbeckettjones/' },
   ] as ProfileLink[],
   // Set to a URL (e.g. '/owen-jones-cv.pdf') once a CV exists. While undefined,
   // no CV row or link renders anywhere.
-  cvHref: undefined as string | undefined,
+  cvHref: '/owen-jones-cv.pdf' as string | undefined,
   nowUpdated: '2026-11-20',
   now: [
     'Building an SO-101 robot arm. The follower is printed; the leader is next.',
