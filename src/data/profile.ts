@@ -30,11 +30,11 @@ export const profile = {
   // Set to a URL (e.g. '/owen-jones-cv.pdf') once a CV exists. While undefined,
   // no CV row or link renders anywhere.
   cvHref: '/owen-jones-cv.pdf' as string | undefined,
-  nowUpdated: '2026-11-20',
+  nowUpdated: '2026-12-20',
   now: [
-    'Building an SO-101 robot arm. The follower is printed; the leader is next.',
-    'CMPSC 291A final project: reproducing DeepRetrieval, a query rewriter trained with reinforcement learning.',
-    'Teaching assistant for Math 34B.',
+    'Finished my first quarter of the M.S. in Computer Science at UCSB.',
+    'Applying to internships.',
+    'Building an SO-101 robot arm.',
   ],
   terms: [
     {
