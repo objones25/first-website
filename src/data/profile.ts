@@ -29,7 +29,7 @@ export const profile = {
   ] as ProfileLink[],
   // Set to a URL (e.g. '/owen-jones-cv.pdf') once a CV exists. While undefined,
   // no CV row or link renders anywhere.
-  cvHref: undefined as string | undefined,
+  cvHref: '/owen-jones-cv.pdf' as string | undefined,
   nowUpdated: '2026-11-20',
   now: [
     'Building an SO-101 robot arm. The follower is printed; the leader is next.',
