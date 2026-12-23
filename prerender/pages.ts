@@ -47,7 +47,7 @@ export function indexedHeads(): PageHead[] {
   }))
 }
 
-// Routes behind sign-in, and the old /skills address, which redirects. They get
+// Routes behind sign-in, and the old /projects/agent-skills address, which redirects. They get
 // a file so the address answers with a 200 instead of the 404 fallback, but
 // search engines are told to skip them.
 export function shellHeads(): PageHead[] {
@@ -61,7 +61,7 @@ export function shellHeads(): PageHead[] {
   return [
     shell('/sign-in', 'Sign in'),
     shell('/sign-up', 'Sign up'),
-    shell('/skills', 'Claude Code Skills'),
+    shell('/projects/agent-skills', 'Claude Code skills'),
     ...projects.filter(p => p.hasDemo).map(p => shell(`/projects/${p.slug}/demo`, `${p.title} demo`)),
   ]
 }

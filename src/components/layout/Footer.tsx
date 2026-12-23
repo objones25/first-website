@@ -14,6 +14,9 @@ export function Footer() {
           <Link to="/now" className={linkClass}>
             Now
           </Link>
+          <Link to="/skills" className={linkClass}>
+            Skills
+          </Link>
           <a href={`mailto:${profile.email}`} className={linkClass}>
             Email
           </a>

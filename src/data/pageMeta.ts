@@ -33,6 +33,11 @@ export const pageMeta = {
     title: 'Projects',
     description: 'Projects in reinforcement learning, robot learning and language models.',
   },
+  skills: {
+    path: '/skills',
+    title: 'Claude Code skills',
+    description: 'The skills and plugins I use with Claude Code.',
+  },
   now: { path: '/now', title: 'Now', description: 'What Owen Jones is working on at the moment.' },
   archive: { path: '/archive', title: 'Archive', description: 'Earlier projects.' },
   contact: {
