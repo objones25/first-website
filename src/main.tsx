@@ -14,7 +14,6 @@ const Projects = lazy(() => import('./pages/Projects'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 const Archive = lazy(() => import('./pages/Archive'))
 const Contact = lazy(() => import('./pages/Contact'))
-const Skills = lazy(() => import('./pages/Skills'))
 const Now = lazy(() => import('./pages/Now'))
 
 // Everything that imports Clerk lives behind these lazy imports, so the public
@@ -49,10 +48,9 @@ const router = createBrowserRouter([
             lazy: () => import('./pages/AskSketch').then(m => ({ Component: m.default })),
           }]
         : []),
-      // The skills used to be a placeholder project page; keep old links working.
-      { path: 'projects/agent-skills', element: <Navigate to="/skills" replace /> },
       { path: 'projects/:slug', element: <Suspense><ProjectDetail /></Suspense> },
-      { path: 'skills', element: <Suspense><Skills /></Suspense> },
+      // The skills used to have their own page; keep old links working.
+      { path: 'skills', element: <Navigate to="/projects/agent-skills" replace /> },
       { path: 'now', element: <Suspense><Now /></Suspense> },
       { path: 'archive', element: <Suspense><Archive /></Suspense> },
       { path: 'contact', element: <Suspense><Contact /></Suspense> },
