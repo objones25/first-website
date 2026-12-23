@@ -226,6 +226,48 @@ export const projects: Project[] = [
     hasDemo: true,
   },
   {
+    slug: 'agent-skills',
+    title: 'Claude Code Skills',
+    tagline: 'I built 17 skills for Claude Code, tested some of them, and moved to simpler ones.',
+    description: 'An experiment in writing, testing and maintaining skills for Claude Code.',
+    year: '2026',
+    tags: ['Claude Code', 'Agents', 'Evals', 'Python'],
+    status: 'active',
+    overview: 'I started this collection of Claude Code skills in November 2026. Most were reference guides, on subjects such as PyTorch, async Python and pytest, with their own scripts, tests and examples.\n\nThey were hard to maintain at that size, and I found them less useful as the models improved. I now mostly use standard plugins, such as Matt Pocock\'s skills and ECC, and keep experimenting with my own skills based on how I see models working now.',
+    approach: 'I packaged the skills as five plugins, with scripts and tests alongside the instructions. For some of them I gave fresh agents the same tasks with and without the skill, and graded both against a written list of expectations.\n\nThe skills scored higher overall, but often made no difference: on 13 of the 23 agent-design tasks, the scores were the same either way. The clearest gains came from setting out a process, such as showing a plan before submitting a form, or from supplying a specific fact, such as a number from a paper.',
+    failures: [
+      { title: 'The skills were too big to maintain', detail: 'Each one has between 19 and 66 files. When a library released a new version, the instructions, scripts and tests could all need checking again. Most of the skills in ECC are a single file, and someone else keeps them up to date.' },
+      { title: 'One skill cost more than it saved', detail: 'Scriptify turns repeated tasks into scripts. When agents filled in the same short web form five times, it saved no tokens or tool calls. A longer task was not tested.' },
+    ],
+    limits: [
+      'Each task was run once with the skill and once without, so the scores show a direction and prove little.',
+      'The tasks were written to test what each skill teaches, which favors the skill.',
+      'I did not run the same skill on older and newer models. That the skills became less useful as models improved is my experience, not something I measured.',
+    ],
+    dataTables: [
+      {
+        title: 'Expectations met, with and without the skill',
+        description: 'Tests from November and December 2026. Expectations are the points a good answer had to cover.',
+        columns: [
+          { key: 'skill', label: 'Skill' },
+          { key: 'with', label: 'With', align: 'right' },
+          { key: 'without', label: 'Without', align: 'right' },
+        ],
+        rows: [
+          { skill: 'building-effective-agents', with: '92 of 94', without: '76 of 94' },
+          { skill: 'design-patterns-expert', with: '34 of 36', without: '27 of 36' },
+          { skill: 'massively-parallel-rl', with: '41 of 41', without: '34 of 41' },
+          { skill: 'scriptify', with: '24 of 24', without: '15 of 24' },
+        ],
+      },
+    ],
+    credits: [
+      { label: 'Matt Pocock\'s skills', href: 'https://github.com/mattpocock/skills', note: 'Skills I use now.' },
+      { label: 'ECC', href: 'https://github.com/affaan-m/ECC', note: 'Skills, agents and rules I use now.' },
+    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/objones25/claude-code-toolkit' }],
+  },
+  {
     slug: 'llm-reward',
     title: 'LLM Response Classifier',
     tagline: 'Three architectures compared on one shared pipeline to predict which of two LLM responses a human judge preferred.',
