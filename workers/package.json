@@ -8,7 +8,8 @@
     "document-scanner-proxy",
     "microagent-proxy",
     "llm-inference-proxy",
-    "github-stats-proxy"
+    "github-stats-proxy",
+    "youtube-feed"
   ],
   "scripts": {
     "test": "vitest run",
