@@ -167,3 +167,6 @@ td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-a
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important }
 }
+
+/* The arm photo is shown in black and white, at the owner's request. */
+#arm img { filter: grayscale(1); }

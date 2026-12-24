@@ -126,7 +126,7 @@ export default function Home() {
       </div></section>
 
       <section id="arm"><div className="wrap pair">
-        <img src="/projects/so101-arm/build-04-arm-laid-flat.jpg" alt="The SO-101 follower arm's printed pink links and servos laid flat on a desk, with screws and tools around it" width={768} height={1024} />
+        <img src="/projects/so101-arm/build-04-arm-laid-flat.jpg" alt="The SO-101 follower arm's printed links and servos laid flat on a desk, with screws and tools around it" width={768} height={1024} />
         <div className="text">
           <h2>SO-101 robot arm</h2>
           <p className="dim">A 3D-printed arm, partly built, for learning manipulation from demonstrations. The follower arm is printed; the leader arm is next.</p>
