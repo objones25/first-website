@@ -14,7 +14,7 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 
 ## Data
 
-The home page reads `public/data/*.json`, written by `scripts/extract-data.py` from the project repos (its docstring has the command). Run it by hand when a project has new results. Every number is recorded, not simulated. The Pokemon tiles (`--steps`) come from replaying seed 0 with the run9 checkpoint. The YouTube section shows the `youtube-feed` worker's list; `youtube.json` is one recorded day, shown only when the feed is unset or fails, and labelled as such.
+The home page reads `public/data/*.json`, written by `scripts/extract-data.py` from the project repos. Run it by hand when a project has new results; the `update-site-data` skill has the sources and steps. Every number is recorded, not simulated. The YouTube section shows the `youtube-feed` worker's list; `youtube.json` is one recorded day, shown only when the feed is unset or fails, and labelled as such.
 
 ## Design
 
