@@ -38,14 +38,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_CLERK_PUBLISHABLE_KEY: ${{ secrets.VITE_CLERK_PUBLISHABLE_KEY }}
-          VITE_BRAVE_SEARCH_AGENT_URL: ${{ secrets.VITE_BRAVE_SEARCH_AGENT_URL }}
-          VITE_WEATHER_API_URL: ${{ secrets.VITE_WEATHER_API_URL }}
-          VITE_MICROAGENT_WS_URL: ${{ secrets.VITE_MICROAGENT_WS_URL }}
-          VITE_DOCUMENT_SCANNER_URL: ${{ secrets.VITE_DOCUMENT_SCANNER_URL }}
-          VITE_SNAKE_API_URL: ${{ secrets.VITE_SNAKE_API_URL }}
-          VITE_LLM_INFERENCE_URL: ${{ secrets.VITE_LLM_INFERENCE_URL }}
-          VITE_GITHUB_STATS_URL: ${{ secrets.VITE_GITHUB_STATS_URL }}
+          VITE_YOUTUBE_FEED_URL: ${{ secrets.VITE_YOUTUBE_FEED_URL }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

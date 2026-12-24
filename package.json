@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"prerender/*.test.ts\" \"scripts/*.test.ts\"",
+    "test": "node --test \"src/lib/*.test.ts\" \"prerender/*.test.ts\" \"scripts/*.test.ts\"",
     "og": "node scripts/og-images.ts",
     "cv": "node scripts/build-cv.ts"
   },
@@ -16,23 +16,16 @@
   "author": "Owen Jones",
   "license": "ISC",
   "devDependencies": {
-    "@tailwindcss/vite": "^4.2.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react-swc": "^4.2.3",
-    "tailwindcss": "^4.2.1",
     "typescript": "^5.9.3",
     "vite": "^6.4.1"
   },
   "dependencies": {
-    "@clerk/react-router": "^3.0.2",
-    "@clerk/themes": "^2.4.57",
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "clsx": "^2.1.1",
+    "@fontsource-variable/geist": "5.3.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.13.1"
   }
 }
