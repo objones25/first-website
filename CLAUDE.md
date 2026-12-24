@@ -23,7 +23,7 @@ The frontend has **no lint script and no component test runner** (no eslint/pret
 Workers (`workers/` is one npm workspace: one `package.json`, one lockfile, shared code in `workers/shared/`):
 - From `workers/`: `npm install` once, `npm test` (vitest), `npm run typecheck`, `npm run build:check` (`wrangler deploy --dry-run` for each worker)
 - From `workers/<name>/`: `npm run dev` (`wrangler dev`), `npm run deploy` (`wrangler deploy`; never run by CI, always manual)
-- Secrets are Wrangler secrets (`wrangler secret put <NAME>` from the worker's folder), never in `wrangler.toml`: `WEATHER_API_KEY`, `TOKEN` (document scanner, microagent), `RUNPOD_API_KEY`, `GITHUB_TOKEN`. Every worker folder has a `.dev.vars.example` naming what `wrangler dev` needs.
+- Secrets are Wrangler secrets (`wrangler secret put <NAME>` from the worker's folder), never in `wrangler.toml`: `WEATHER_API_KEY`, `TOKEN` (document scanner, microagent), `RUNPOD_API_KEY`, `GITHUB_TOKEN`, `PUBLISH_TOKEN` (YouTube feed). Every worker folder has a `.dev.vars.example` naming what `wrangler dev` needs.
 
 There's no root env template — a local `.env` needs `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_BRAVE_SEARCH_AGENT_URL`, `VITE_WEATHER_API_URL`, `VITE_MICROAGENT_WS_URL`, `VITE_DOCUMENT_SCANNER_URL`, `VITE_SNAKE_API_URL`, `VITE_LLM_INFERENCE_URL`, `VITE_GITHUB_STATS_URL` (same names used as GitHub Actions secrets in `deploy.yml`).
 
@@ -79,8 +79,8 @@ Path alias `@/*` → `src/*` is configured in both `vite.config.ts` and `tsconfi
 
 ## Worker proxies (`workers/`)
 
-One npm workspace with five workers. Each keeps its own `wrangler.toml`, `src/index.ts` and tests under `test/`; they share `workers/shared/src/`:
-- `origin.ts`: one origin policy for all five, `https://owenbeckettjones.com` plus `http(s)://localhost[:port]`, and the CORS headers.
+One npm workspace with six workers. Each keeps its own `wrangler.toml`, `src/index.ts` and tests under `test/`; they share `workers/shared/src/`:
+- `origin.ts`: one origin policy for all six, `https://owenbeckettjones.com` plus `http(s)://localhost[:port]`, and the CORS headers.
 - `auth.ts`: verifies a Clerk session JWT with `jose` (RS256 only, issuer, `exp`/`nbf`, non-empty `sub`, and `azp` against the allowed origins when present). The key set comes from `<CLERK_ISSUER>/.well-known/jwks.json`; `CLERK_ISSUER` is a public value under `[vars]` in each gated `wrangler.toml`.
 - `gate.ts`: the checks every gated worker runs before touching an upstream, in order: origin (403), preflight, method (405), token (401), per-user rate limit (429 with `Retry-After`). It fails closed.
 - `http.ts`, `proxy.ts`: JSON errors (`{ "error": "..." }`), body caps, upstream timeouts, header allowlists. Upstream 4xx passes through; upstream 5xx becomes a generic 502, and upstream error bodies are never echoed.
@@ -91,12 +91,13 @@ One npm workspace with five workers. Each keeps its own `wrangler.toml`, `src/in
 - `llm-inference-proxy`: `POST /` with exactly `{ messages, max_new_tokens, temperature }`, validated in `src/validate.ts` (1 to 50 messages, content up to 4000 characters, `max_new_tokens` 1 to 300, `temperature` 0 to 1; anything else is a 422, not clamped). It fronts the `llm-from-scratch` RunPod Serverless endpoint: submits `{ input }` to `/run`, then polls `GET /stream/{id}` every 400ms and forwards new chunks as NDJSON until a terminal status. This polling isn't optional: RunPod's `/stream/{id}` is **not** a held-open connection, and each poll's `stream` array holds only the chunks produced *since the previous poll*, so forwarding must not slice by a running total (that bug shipped once and was caught with `wrangler tail`). When the client disconnects or the 150s deadline passes, the worker cancels the job (`POST /cancel/{id}`). Cold starts take about 100-120s. 15 a minute per user, and the demo's page-open warm-up counts.
 - `microagent-proxy`: WebSocket relay for `GET /ws/run`. The session token arrives as `?auth=` (a WebSocket cannot carry an `Authorization` header) and is stripped before the upstream connection, which still needs the service token as `?token=`. Messages sent before the upstream connects are buffered, up to 8 messages and 64 KB in total; past that, or for any single message over 64 KB, the socket closes with 1009. Close and error codes propagate both ways. 5 connections a minute per user.
 - `github-stats-proxy`: public, no token (unauthenticated pages call it). `GET /repo-stats?owner=&repo=` reads the GitHub GraphQL API for one repository, caches it in KV for an hour (with a KV expiry), and serves the stale copy if GitHub fails. Owner is restricted to `objones25` server-side. Requests that miss the cache are limited to 30 a minute per caller IP, because the Origin check can be forged and each miss spends the GitHub token's quota.
+- `youtube-feed`: the owner's daily video list. `GET /` is public and returns the JSON last published, or 404 before the first one. `PUT /` replaces it and needs `Authorization: Bearer <PUBLISH_TOKEN>`; the youtube-agent server (a separate repo) calls it once a morning. The body must be JSON with `day` and `videos`, up to 64 KB, and is kept in KV under one key. Reads and writes share a limit of 30 a minute per caller IP. No page on the site reads it yet.
 
-Rate limits use Cloudflare's `[[ratelimits]]` binding (needs wrangler 4.36 or later; the workspace pins 4.x), keyed on the token's `sub` (on the caller's IP for `github-stats-proxy`). They are counted per Cloudflare location, so treat them as a brake, not an exact quota.
+Rate limits use Cloudflare's `[[ratelimits]]` binding (needs wrangler 4.36 or later; the workspace pins 4.x), keyed on the token's `sub` (on the caller's IP for `github-stats-proxy` and `youtube-feed`). They are counted per Cloudflare location, so treat them as a brake, not an exact quota.
 
 Not covered by tests: the WebSocket relay after the upgrade (Node has no `WebSocketPair`), and anything against the real Clerk, Railway, RunPod or GitHub services.
 
-**Deploying workers and the site together**: the gated workers reject any request without a token, and the frontend before this change sends none. Deploy the four gated workers and merge the frontend in the same sitting, or the demos return 401 in between. `github-stats-proxy` can deploy at any time.
+**Deploying workers and the site together**: the gated workers reject any request without a token, and the frontend before this change sends none. Deploy the four gated workers and merge the frontend in the same sitting, or the demos return 401 in between. `github-stats-proxy` and `youtube-feed` can deploy at any time.
 
 ## Deployment
 
