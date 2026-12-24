@@ -4,20 +4,12 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "weather-proxy",
-    "document-scanner-proxy",
-    "microagent-proxy",
-    "llm-inference-proxy",
-    "github-stats-proxy",
     "youtube-feed"
   ],
   "scripts": {
     "test": "vitest run",
     "typecheck": "npm run typecheck --workspaces && tsc --noEmit -p tsconfig.test.json",
     "build:check": "npm run build:check --workspaces"
-  },
-  "dependencies": {
-    "jose": "^6.2.18"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261121.1",

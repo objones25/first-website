@@ -1,22 +1,5 @@
-import { describe, expect, it, vi } from 'vitest'
-import {
-  PayloadTooLargeError,
-  UpstreamTimeoutError,
-  fetchWithTimeout,
-  jsonError,
-  pickHeaders,
-  readBodyCapped,
-} from '../src/http'
-
-describe('pickHeaders', () => {
-  it('keeps only the named headers', () => {
-    const picked = pickHeaders(
-      new Headers({ 'Content-Type': 'application/json', Cookie: 'a=b', Authorization: 'Bearer x', 'X-Api-Key': 'k' }),
-      ['content-type', 'accept'],
-    )
-    expect([...picked.keys()]).toEqual(['content-type'])
-  })
-})
+import { describe, expect, it } from 'vitest'
+import { PayloadTooLargeError, jsonError, readBodyCapped } from '../src/http'
 
 describe('readBodyCapped', () => {
   const request = (body: string, headers: Record<string, string> = {}) =>
@@ -40,31 +23,6 @@ describe('readBodyCapped', () => {
   it('returns an empty buffer when there is no body', async () => {
     const bytes = await readBodyCapped(new Request('https://worker.test/', { method: 'POST' }), 5)
     expect(bytes.byteLength).toBe(0)
-  })
-})
-
-describe('fetchWithTimeout', () => {
-  it('throws UpstreamTimeoutError when no response arrives in time', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn((_url: string, init: RequestInit) =>
-        new Promise((_resolve, reject) => {
-          init.signal!.addEventListener('abort', () => reject(init.signal!.reason))
-        }),
-      ),
-    )
-    await expect(fetchWithTimeout('https://upstream.test/', {}, 10)).rejects.toBeInstanceOf(UpstreamTimeoutError)
-  })
-
-  it('returns the response when it arrives in time', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('ok')))
-    const res = await fetchWithTimeout('https://upstream.test/', {}, 1000)
-    expect(await res.text()).toBe('ok')
-  })
-
-  it('passes other failures through unchanged', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('network down') }))
-    await expect(fetchWithTimeout('https://upstream.test/', {}, 1000)).rejects.toThrow('network down')
   })
 })
 

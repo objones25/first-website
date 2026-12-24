@@ -19,23 +19,16 @@ export interface Term {
 
 export const profile = {
   name: 'Owen Jones',
-  lead: "CS master's student at UC Santa Barbara working on reinforcement learning and robot learning.",
-  availability: 'Open to summer 2027 internships',
+  lead: "Computer science master's student at UC Santa Barbara.",
+  seeking: 'Looking for forward-deployed engineering roles and summer 2027 internships',
   location: 'Santa Barbara, CA',
   email: 'objones@ucsb.edu',
   links: [
     { label: 'GitHub', href: 'https://github.com/objones25' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/owenbeckettjones/' },
   ] as ProfileLink[],
-  // Set to a URL (e.g. '/owen-jones-cv.pdf') once a CV exists. While undefined,
-  // no CV row or link renders anywhere.
+  // Set to undefined to hide every CV link.
   cvHref: '/owen-jones-cv.pdf' as string | undefined,
-  nowUpdated: '2026-12-20',
-  now: [
-    'Finished my first quarter of the M.S. in Computer Science at UCSB.',
-    'Applying to internships.',
-    'Building an SO-101 robot arm.',
-  ],
   terms: [
     {
       term: 'Fall 2026',

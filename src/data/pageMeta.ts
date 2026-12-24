@@ -1,17 +1,12 @@
 import { profile } from './profile.ts'
-import type { Project } from '@/types'
 
-// Titles and descriptions for every public page, in one place: the pages set
-// them at run time (useDocumentMeta) and the build writes them into a static
-// HTML file per route (prerender/plugin.ts), so both always agree.
-//
-// The imports here carry a .ts extension because build scripts load this file
-// with plain Node, which does not guess extensions.
+// Titles and descriptions for every page, in one place: the pages set them at run time
+// (useDocumentMeta) and the build writes them into a static HTML file per route (prerender/).
+// Imports carry a .ts extension because build scripts load this file with plain Node.
 
 export const SITE_URL = 'https://owenbeckettjones.com'
 export const SITE_TITLE = 'Owen Jones · Reinforcement learning and robot learning'
-export const SITE_DESCRIPTION =
-  "CS master's student at UC Santa Barbara working on reinforcement learning and robot learning. Open to summer 2027 internships."
+export const SITE_DESCRIPTION = `${profile.lead} ${profile.seeking}.`
 
 export interface PageMeta {
   // Route path with no trailing slash; home is '/'.
@@ -28,29 +23,6 @@ export function fullTitle(title: string): string {
 export const pageMeta = {
   home: { path: '/', title: SITE_TITLE, description: SITE_DESCRIPTION },
   about: { path: '/about', title: 'About', description: profile.lead },
-  projects: {
-    path: '/projects',
-    title: 'Projects',
-    description: 'Projects in reinforcement learning, robot learning and language models.',
-  },
-  skills: {
-    path: '/skills',
-    title: 'Claude Code skills',
-    description: 'The skills and plugins I use with Claude Code.',
-  },
-  now: { path: '/now', title: 'Now', description: 'What Owen Jones is working on at the moment.' },
-  archive: { path: '/archive', title: 'Archive', description: 'Earlier projects.' },
-  contact: {
-    path: '/contact',
-    title: 'Contact',
-    description: 'Email and links for Owen Jones. Open to summer 2027 internships.',
-  },
 } satisfies Record<string, PageMeta>
 
-export function projectMeta(project: Project): PageMeta {
-  return {
-    path: `/projects/${project.slug}`,
-    title: project.title,
-    description: project.tagline ?? project.description,
-  }
-}
+export const notFoundMeta = { title: 'Not found', description: SITE_DESCRIPTION }

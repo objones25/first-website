@@ -1,22 +1,13 @@
 import { Link } from 'react-router-dom'
+import { notFoundMeta } from '@/data/pageMeta'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
-import { PageTransition } from '@/components/layout/PageTransition'
 
 export default function NotFound() {
-  useDocumentMeta('Page not found')
-
+  useDocumentMeta(notFoundMeta)
   return (
-    <PageTransition>
-      <div className="max-w-6xl mx-auto px-6 pt-32 pb-32">
-        <span className="section-label block mb-6">404</span>
-        <h1 className="heading-lg mb-6">Page not found.</h1>
-        <Link
-          to="/"
-          className="inline-flex min-h-11 items-center text-sm text-text-muted hover:text-text transition-colors duration-200"
-        >
-          ← Back home
-        </Link>
-      </div>
-    </PageTransition>
+    <div className="wrap page">
+      <h1>Not found</h1>
+      <p className="gap-top"><Link to="/">Go to the home page</Link></p>
+    </div>
   )
 }

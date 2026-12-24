@@ -1,6 +1,5 @@
 import { bearerToken } from '../../shared/src/auth'
-import type { RateLimiter } from '../../shared/src/gate'
-import { PayloadTooLargeError, jsonError, readBodyCapped } from '../../shared/src/http'
+import { PayloadTooLargeError, jsonError, readBodyCapped, type RateLimiter } from '../../shared/src/http'
 import { corsHeaders, isAllowedOrigin } from '../../shared/src/origin'
 
 // Not exported: the Workers runtime refuses to start a module that exports a number.

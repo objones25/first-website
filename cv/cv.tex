@@ -31,7 +31,7 @@
 \begin{itemize}
   \item CMPSC 279 covers building AI agents that analyze, reproduce and discover software vulnerabilities by combining language models with security tools. For the final project, my team of five built an agent that searches C and C++ code for bugs and confirms each one by reproducing it on a clean build.
   \item CMPSC 291K covers the mathematical foundations of reinforcement learning for planning and control, along with learned dynamics models and imitation learning. For the final project, three classmates and I studied adaptive resets for massively parallel RL, methods that choose where thousands of simulated environments start each episode, and found they can make learning more efficient when rewards are sparse.
-  \item CMPSC 291A covers how search engines retrieve and rank documents, from classical methods like BM25 to neural ranking and retrieval-augmented generation with LLMs. For the final project, two classmates and I reproduced \href{https://owenbeckettjones.com/projects/deep-retrieval}{\underline{DeepRetrieval}}, which uses reinforcement learning to teach a language model to rewrite search queries, and tested whether changing how its reward counts repeated query terms affects what it learns.
+  \item CMPSC 291A covers how search engines retrieve and rank documents, from classical methods like BM25 to neural ranking and retrieval-augmented generation with LLMs. For the final project, two classmates and I reproduced \href{https://owenbeckettjones.com/\#retrieval}{\underline{DeepRetrieval}}, which uses reinforcement learning to teach a language model to rewrite search queries, and tested whether changing how its reward counts repeated query terms affects what it learns.
 \end{itemize}
 
 \smallskip
@@ -57,19 +57,19 @@ Coursework: probability, statistics, optimization, numerical methods, linear alg
 \end{itemize}
 
 \section*{Projects}
-\entry{Pokemon Red PPO}{\href{https://owenbeckettjones.com/projects/pokemon-red-ppo}{owenbeckettjones.com/projects/pokemon-red-ppo}}{}
-\vspace{-1em}
-\begin{itemize}
-  \item Rebuilt PokemonRedExperiments, a well-known project that trains a PPO agent to play Pokemon Red, with my own game environment, rewards and training loop
-  \item Across nine training runs, used Weights \& Biases logs and saved game states to find where the agent got stuck, then worked out reward changes with Claude to get it past each one; one run sat in Cerulean Gym for 95M steps because nothing past it paid out
-  \item The final agent beats two gyms and gets HM01 in 63 of 64 test episodes
-\end{itemize}
+\textit{Each has its recorded data, animations and code links at \href{https://owenbeckettjones.com}{\underline{owenbeckettjones.com}}.}
 
-\entry{LLM From Scratch (learning project)}{\href{https://github.com/objones25/llm-from-scratch}{github.com/objones25/llm-from-scratch}}{}
-\vspace{-1em}
-\begin{itemize}
-  \item After Stanford's online transformers course, built a small language model end to end to apply it: a 478M-parameter model with my own tokenizer, pretrained on 9.7B tokens, fine-tuned, and served as a chat demo on my site
-\end{itemize}
+\smallskip
+\entry{Pokemon Red PPO}{\href{https://owenbeckettjones.com/\#pokemon}{owenbeckettjones.com/\#pokemon}}{%
+  Rebuilt a PPO agent for Pokemon Red with my own environment, rewards and training loop; after nine training runs it gets HM01 in 63 of 64 test episodes.}
+
+\smallskip
+\entry{LLM From Scratch, Trained Twice}{\href{https://owenbeckettjones.com/\#llm}{owenbeckettjones.com/\#llm}}{%
+  Pretrained the same 479M-parameter language model a second time to measure what padding cost: the first run's batches held 39\% real text, the second packed documents to 100\%.}
+
+\smallskip
+\entry{YouTube Agent}{\href{https://owenbeckettjones.com/\#youtube}{owenbeckettjones.com/\#youtube}}{%
+  Every morning it goes through up to 60 new videos and emails me the ten most worth my time, each with one line on why.}
 
 \section*{Skills}
 \textbf{Languages:} Python, TypeScript \quad \textbf{LLM systems:} agents and tool calling, MCP servers, LangGraph, evals\\
