@@ -1,79 +1,92 @@
 % Owen Jones, CV. Build with `npm run cv` (see scripts/build-cv.ts).
-\documentclass[10pt]{article}
+% One page. Cut content to fit; don't shrink the type or margins.
+\documentclass[10pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[default]{lato}
-\usepackage[margin=0.5in]{geometry}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pdftitle={Owen Beckett Jones - Resume},pdfauthor={Owen Beckett Jones}]{hyperref}
+
+% No fi/fl/ff ligatures: they copy out as single characters, so a resume parser
+% searching for "workflow" misses it.
+\DisableLigatures[f]{encoding=*,family=*}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+\hyphenpenalty=10000 % no words split across lines
+\emergencystretch=1em
 \titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.6em}\rule{\linewidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt, parsep=0pt}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em, itemsep=1.5pt, topsep=2pt, parsep=0pt, partopsep=0pt}
 
-% \entry{left bold}{right}{second line}
-\newcommand{\entry}[3]{\textbf{#1}\hfill #2\\#3}
+% \entry{bold title}{right}{second line, or empty}
+% Write date ranges with a plain hyphen: some resume parsers drop en-dash ranges.
+\newcommand{\entry}[3]{\textbf{#1}\hfill #2\if\relax\detokenize{#3}\relax\else\\#3\fi\par}
+\newcommand{\entrygap}{\vspace{5pt}}
+\newcommand{\site}[1]{\href{https://owenbeckettjones.com/\##1}{owenbeckettjones.com/\##1}}
 
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries Owen Beckett Jones}\\[3pt]
-  Santa Barbara, CA \,·\, \href{mailto:objones@ucsb.edu}{objones@ucsb.edu} \,·\,
+  {\LARGE\bfseries Owen Beckett Jones}\\[4pt]
+  Santa Barbara, CA \,·\, \href{mailto:objones@ucsb.edu}{objones@ucsb.edu}\\[1pt]
+  \href{https://owenbeckettjones.com}{owenbeckettjones.com} \,·\,
   \href{https://github.com/objones25}{github.com/objones25} \,·\,
-  \href{https://owenbeckettjones.com}{owenbeckettjones.com}
+  \href{https://www.linkedin.com/in/owenbeckettjones/}{linkedin.com/in/owenbeckettjones}
 \end{center}
 
-\section*{Education}
-\entry{University of California, Santa Barbara}{Expected June 2028}{%
-  \textit{M.S. Computer Science}, GPA 4.00 (one quarter)}
-\begin{itemize}
-  \item CMPSC 279 covers building AI agents that analyze, reproduce and discover software vulnerabilities by combining language models with security tools. For the final project, my team of five built an agent that searches C and C++ code for bugs and confirms each one by reproducing it on a clean build.
-  \item CMPSC 291K covers the mathematical foundations of reinforcement learning for planning and control, along with learned dynamics models and imitation learning. For the final project, three classmates and I studied adaptive resets for massively parallel RL, methods that choose where thousands of simulated environments start each episode, and found they can make learning more efficient when rewards are sparse.
-  \item CMPSC 291A covers how search engines retrieve and rank documents, from classical methods like BM25 to neural ranking and retrieval-augmented generation with LLMs. For the final project, two classmates and I reproduced \href{https://owenbeckettjones.com/\#retrieval}{\underline{DeepRetrieval}}, which uses reinforcement learning to teach a language model to rewrite search queries, and tested whether changing how its reward counts repeated query terms affects what it learns.
-\end{itemize}
-
-\smallskip
-\entry{University of California, Los Angeles}{Sept 2024}{%
-  \textit{B.S. Applied Mathematics}, Cum Laude, GPA 3.92, Dean's Honors List (4 quarters)}\\
-Coursework: probability, statistics, optimization, numerical methods, linear algebra, machine learning
-
 \section*{Experience}
-\entry{AI Systems Engineer, PlungeAI}{Nov 2024 -- Apr 2026}{\textit{Remote. One of 4 engineers at a pre-seed startup building an agentic workflow platform}}
+\entry{AI Systems Engineer, PlungeAI}{Nov 2024 - Apr 2026}{%
+  \textit{Remote. One of 4 engineers at a pre-seed startup building an agentic workflow platform}}
 \begin{itemize}
-  \item Built demo workflows for prospective clients and taught the marketing co-founder to run them, choosing what each demo showed so it stayed within what the product did reliably
   \item Worked directly with 2 clients, building custom workflows and agents for their use cases
-  \item Co-designed CNL, a YAML workflow language that turns plain-English task descriptions into multi-agent workflows with sequential, parallel and nested steps on Cloudflare Workers
-  \item Built the platform's MCP server, exposing its agents and workflows as tools in Claude Desktop and Cursor, and 20+ data adapters (Brave Search, Firecrawl, Tavily, Slack)
+  \item Built a price-tracking app that a furniture retailer used in place of looking up prices by hand: it reads product links from a Google Sheet, scrapes the retailer's and a competitor's prices, and emails week-over-week changes
+  \item Built the platform's MCP server, exposing its agents and workflows as tools in Claude Desktop and Cursor
+  \item Built 20+ data adapters connecting the platform to services such as Brave Search, Firecrawl, Tavily and Slack
+  \item Tested the workflow engine with Claude Code, found that agents never received the results of earlier steps, and traced the cause to the engine code
+  \item Built demo workflows for prospective clients and taught the marketing co-founder to run them
+  \item Co-designed CNL, a YAML language that turns plain-English task descriptions into multi-agent workflows
 \end{itemize}
 
-\entry{Teaching Assistant, Department of Mathematics, UC Santa Barbara}{Sept 2026 -- Present}{}
-\vspace{-1em}
+\entrygap
+\entry{Teaching Assistant, Department of Mathematics, UC Santa Barbara}{Sept 2026 - Present}{}
 \begin{itemize}
-  \item Lead four weekly discussion sections of Math 34B (calculus for life sciences) for students who mostly had not taken math in a year; choose the problems and break each one into steps so students reach the answer themselves
-  \item Split each section into small groups to work problems together; in many sections students began explaining the work to one another
-  \item TA for Math 4B (differential equations) in Winter 2027
+  \item Lead four weekly calculus sections for life science students, most of whom had not taken math in a year; choose the problems and break each one into steps so students reach the answer themselves
+  \item Split each section into small groups; in many sections students began explaining the work to one another
 \end{itemize}
 
 \section*{Projects}
-\textit{Each has its recorded data, animations and code links at \href{https://owenbeckettjones.com}{\underline{owenbeckettjones.com}}.}
+\entry{Pokemon Red PPO}{\site{pokemon}}{%
+  Rebuilt a reinforcement learning agent for Pokemon Red with my own environment, rewards and training loop; after nine training runs it gets HM01 in 63 of 64 test episodes.}
 
-\smallskip
-\entry{Pokemon Red PPO}{\href{https://owenbeckettjones.com/\#pokemon}{owenbeckettjones.com/\#pokemon}}{%
-  Rebuilt a PPO agent for Pokemon Red with my own environment, rewards and training loop; after nine training runs it gets HM01 in 63 of 64 test episodes.}
-
-\smallskip
-\entry{LLM From Scratch, Trained Twice}{\href{https://owenbeckettjones.com/\#llm}{owenbeckettjones.com/\#llm}}{%
+\entrygap
+\entry{LLM From Scratch, Trained Twice}{\site{llm}}{%
   Pretrained the same 479M-parameter language model a second time to measure what padding cost: the first run's batches held 39\% real text, the second packed documents to 100\%.}
 
-\smallskip
-\entry{YouTube Agent}{\href{https://owenbeckettjones.com/\#youtube}{owenbeckettjones.com/\#youtube}}{%
+\entrygap
+\entry{YouTube Agent}{\site{youtube}}{%
   Every morning it goes through up to 60 new videos and emails me the ten most worth my time, each with one line on why.}
 
+\section*{Education}
+\entry{University of California, Santa Barbara}{Sept 2026 - June 2028 (expected)}{%
+  \textit{M.S. Computer Science}, GPA 4.00 (one quarter)}
+\begin{itemize}
+  \item \textbf{AI agents for security:} combining language models with security tools to find and reproduce software vulnerabilities. My team of five built an agent that finds bugs in C and C++ code and confirms each one on a clean build.
+  \item \textbf{Robot learning:} the math of reinforcement learning for planning and control, plus imitation learning. My team of four found that choosing where simulations restart can make learning more efficient when rewards are sparse.
+  \item \textbf{Information retrieval:} how search engines find and rank documents, from BM25 to neural ranking and RAG. My team of three reproduced \href{https://owenbeckettjones.com/\#retrieval}{\underline{DeepRetrieval}}, which trains a language model to rewrite search queries.
+\end{itemize}
+
+\entrygap
+\entry{University of California, Los Angeles}{Sept 2022 - Sept 2024}{%
+  \textit{B.S. Applied Mathematics}, Cum Laude, GPA 3.92, Dean's Honors List (4 quarters)}
+Coursework: probability, statistics, optimization, numerical methods, linear algebra, machine learning
+
 \section*{Skills}
-\textbf{Languages:} Python, TypeScript \quad \textbf{LLM systems:} agents and tool calling, MCP servers, LangGraph, evals\\
-\textbf{ML:} PyTorch, reinforcement learning, transformer training, Weights \& Biases\\
+\textbf{Languages:} Python, TypeScript\\
+\textbf{LLM systems:} agents and tool calling, MCP servers, LangGraph, evals\\
+\textbf{Machine learning:} PyTorch, reinforcement learning, transformer training, Weights \& Biases\\
 \textbf{Tools:} Claude Code (\href{https://github.com/objones25/claude-code-toolkit}{\underline{skills I've built and tested}}), Cloudflare Workers, Docker, Git
 
 \end{document}
