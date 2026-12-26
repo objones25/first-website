@@ -7,7 +7,7 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 | Where | What |
 | --- | --- |
 | `src/pages/Home.tsx` | the one scrolling page, a `<section id>` per project; `About.tsx` is the other page |
-| `src/components/home/` | what each section shows |
+| `src/components/home/` | what each section shows; `RulesWall.tsx`, one level up, is on the About page |
 | `src/data/` | facts: `profile.ts`, earlier projects and old addresses (`projects.ts`), plugins (`skills.ts`), page titles |
 | `src/brain/`, `src/atelier/` | code copied from the brain-map skill and the atelier plugin |
 | `public/data/`, `public/projects/` | recorded data and media, written from the project repos |
@@ -53,7 +53,7 @@ Keep audits, plans, mock-ups and notes out of the repo.
 
 ## Design
 
-- **Show the real thing**: footage of the project running, its own screen, a place drawn from its own files, or the text it produced. If none is worth looking at, use a few words and a link. Never invent a widget, diagram, chart or metaphor to fill a section. A stranger should see what the picture has to do with the project without reading a caption.
+- **Show the real thing**: footage of the project running, its own screen, a place drawn from its own files, or the text it produced. If none is worth looking at, use a few words and a link. Widgets are welcome, whether your own, a plugin's or a changed one, if they are well made and make sense for this subject (owner, 2026-12-26). Never add one to fill a section. A stranger should see what the picture has to do with the project without reading a caption.
 - Each section takes its layout from what it shows. If another project's content would fit unchanged, start again.
 - White page, near-black in the system's dark theme, Geist. One red accent marks only what is live, picked, reached or corrected. No green. No text under 13px, targets at least 44px.
 

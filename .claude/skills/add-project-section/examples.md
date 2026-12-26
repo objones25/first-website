@@ -10,6 +10,7 @@ Dates are when the owner said it. "Why" is Claude's reading unless it is in quot
 | Atelier | the plugin's own T. rex, live, walking on a film of its real gallery | "absolutely perfect. The dashboard doesn't have to be interactive because people can just click the link" (2026-12-26) |
 | Deep Retrieval | real questions with the model's rewrite marked in red pen | "I love that the crossing out shows that the policy learns to remove words" (2026-12-26) |
 | Language model | both models' answers to one question, with an arc from each written word to the words the model looked at | "the arcs are interesting but they get old fast maybe don't do token by token", then "approved" once they drew in one sweep and stayed still (2026-12-26) |
+| About: how I use Claude Code | "Fix it", readable only as the gap in a wall of rules from the owner's old skills, until the rules clear and it stands alone. The image is the negative-space skill's own: "you define the vase by shading everything that is not the vase" | "yes. That looks amazing" (2026-12-26) |
 
 What they share: the picture is the project's own output, and the picture makes the point before the text does.
 
@@ -25,7 +26,8 @@ What they share: the picture is the project's own output, and the picture makes 
 - The same video in two places on the page.
 - Something odd found inside the model (rings of months, how it copies a name): "who cares about the rings? Nothing you've included is something that a recruiter would give two shits about".
 - A metaphor drawn around the project. A building: "a house makes no sense!!" Trains carrying training data: "what does a train have to do with a language model".
-- Atelier's own pieces pasted into another project's section: "don't copy. Use it for inspiration!!"
+- Widgets that were poor or out of context. This is about fit, not about where a piece came from: "You can use the widgets in the plugin. I just want high quality and for it to make sense." The train "looked really cool, but it didn't make any sense".
+- Four versions of a testing skill in columns, with a red line joining them: "I don't want a fucking timeline side by side comparison… There is nothing interesting about how the information is displayed". It showed the files. What worked came from the owner's next message, on why the rules existed and what replaced them: "Think about the philosophy. The imagery."
 - Charts that need a caption to be read (attention drawn layer by layer, 26 hours of GPU power): "Stop showing bullshit slop that doesn't matter".
 - A film of the training dashboard: "I don't want the dashboard on the website as a demo". Link it.
 
