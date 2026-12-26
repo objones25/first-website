@@ -1,3 +1,4 @@
+import { Courses } from '@/components/Courses'
 import { RulesWall } from '@/components/RulesWall'
 import { pageMeta } from '@/data/pageMeta'
 import { profile } from '@/data/profile'
@@ -42,23 +43,7 @@ export default function About() {
 
       <section aria-labelledby="courses"><div className="wrap">
         <h2 id="courses" className="gap-bottom">Coursework and teaching</h2>
-        <div className="terms">
-          {profile.terms.map(({ term, gpa, courses }) => (
-            <table key={term}>
-              <caption>{term}{gpa && <span className="dim"> · GPA {gpa}</span>}</caption>
-              <thead><tr><th>Code</th><th>Course</th><th className="num">Grade</th></tr></thead>
-              <tbody>
-                {courses.map(course => (
-                  <tr key={course.code}>
-                    <td className="nowrap">{course.code}</td>
-                    <td>{course.title}</td>
-                    <td className="num">{course.role === 'TA' ? 'TA' : (course.grade ?? '')}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ))}
-        </div>
+        <Courses />
       </div></section>
 
       <section aria-labelledby="tools"><div className="wrap">

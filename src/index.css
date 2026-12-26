@@ -32,7 +32,6 @@ b { font-weight: 500 }
 .note { font-size: 13px; color: var(--ink2); margin-top: 12px }
 .gap-top { margin-top: 24px }
 .gap-bottom { margin-bottom: 32px }
-.nowrap { white-space: nowrap }
 .prose { max-width: 42rem }
 .prose p + p { margin-top: 20px }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
@@ -173,12 +172,22 @@ creature-trex .creature__bar button { min-height: 44px; margin-right: 18px; padd
 .about img { width: 100%; height: auto; border-radius: 12px; display: block }
 .about .text { max-width: 42rem }
 .about h1 { font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 20px }
-.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px }
+/* Course names as large as their column allows: solid once the term is graded, outlined before that */
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px }
+.term { container-type: inline-size; display: grid; grid-template-rows: auto 1fr; gap: 20px }
+.term ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; align-content: space-between }
+.course-meta { display: flex; justify-content: space-between; font-size: 15px; line-height: 1.5 }
+.course-meta b { font-weight: 600 }
+.course-name span { display: block; width: max-content; margin-left: -.05em; font-weight: 600; line-height: 1.02; letter-spacing: -.018em; white-space: nowrap }
+.ahead .course-name { color: var(--bg); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill }
+@media (max-width: 760px) {
+  .terms { grid-template-columns: minmax(0, 1fr) }
+  .ahead .course-name { -webkit-text-stroke-width: 2.4px }
+}
+@media (forced-colors: active) { .ahead .course-name { -webkit-text-stroke: 0 } }
+
 table { width: 100%; border-collapse: collapse; font-size: 15px }
-caption { text-align: left; padding-bottom: 8px; font-weight: 500 }
-th { text-align: left; font-weight: 400; color: var(--ink2); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line) }
-td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top }
-.num { text-align: right; padding-right: 0 }
+th { text-align: left; font-weight: 400 }
 
 @media (max-width: 1160px) {
   #library { overflow-x: clip }
