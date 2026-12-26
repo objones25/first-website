@@ -1,3 +1,4 @@
+import { RulesWall } from '@/components/RulesWall'
 import { pageMeta } from '@/data/pageMeta'
 import { profile } from '@/data/profile'
 import { plugins } from '@/data/skills'
@@ -62,13 +63,29 @@ export default function About() {
 
       <section aria-labelledby="tools"><div className="wrap">
         <h2 id="tools">How I use Claude Code</h2>
-        <p className="dim prose gap-top">
-          My own plugin holds many small skills, one per job, each made from a session that went well and fixed when
-          it falls short, with no benchmarks. Rules that must hold every time live in hooks, not in instructions.
-          These are the plugins I have switched on:
-        </p>
+        <RulesWall />
+        <div className="prose">
+          <p>
+            Claude used to make a lot of mistakes, so I wrote rules to stop them before they happened. I had skills for
+            how to test, how to structure code and what code should never do, with scripts and hooks to check that
+            Claude followed them. The code came out right, but I had to micromanage everything.
+          </p>
+          <p>
+            Now I treat Claude more like an employee. I can have five sessions open and go back and forth between them.
+            When one gets something wrong I correct it, turn that into a rule or a skill if it will come up again, and
+            have it redo the task.
+          </p>
+          <p className="dim">
+            The models keep changing, so I keep changing how I work with them. Some of what I've learned from:{' '}
+            <a href="https://www.youtube.com/watch?v=vlfCjWuv4es">Lydia Hallie on rethinking Claude Code best practices</a>,{' '}
+            <a href="https://www.youtube.com/watch?v=3wCkFtIz88g">Nick Saraev on how Andrej Karpathy uses AI</a>, and
+            RoboNuggets on <a href="https://www.youtube.com/watch?v=VQyYzLJ6xos">writing skills</a> and{' '}
+            <a href="https://www.youtube.com/watch?v=wVt6a_r-t-k">refining them</a>.
+          </p>
+          <p className="dim">These are the plugins I have switched on:</p>
+        </div>
         <div className="earlier gap-top">
-          {plugins.map(plugin => <a key={plugin.href} href={plugin.href}><b>{plugin.name}</b><span>{plugin.what}</span></a>)}
+          {plugins.map(plugin => <a key={plugin.name} href={plugin.href}><b>{plugin.name}</b><span>{plugin.what}</span></a>)}
         </div>
       </div></section>
     </>

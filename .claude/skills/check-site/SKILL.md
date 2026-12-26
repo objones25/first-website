@@ -33,4 +33,4 @@ After the owner merges, wait for the deploy (`gh run list --branch main`), then 
 - Red on something that is not live, picked or reached.
 - Text laid over a picture or above a line (the red corrections, the Atelier text) at 390, 768, 900 and 1100px wide. The dinosaur's tail ran into the text at 900.
 - A canvas or SVG sized from its parent's `clientWidth`, which counts padding: the language model's arcs ran 48px past the text and scrolled phones sideways.
-- With reduced motion, each animation showing its finished state and the hero clip paused.
+- With reduced motion, each animation showing its finished state and the hero clip paused. The wall of rules on the About page is the exception: it stays up until its button is pressed.

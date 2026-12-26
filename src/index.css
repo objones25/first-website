@@ -34,6 +34,7 @@ b { font-weight: 500 }
 .gap-bottom { margin-bottom: 32px }
 .nowrap { white-space: nowrap }
 .prose { max-width: 42rem }
+.prose p + p { margin-top: 20px }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .skip { position: absolute; left: -999px }
 .skip:focus { left: 8px; top: 8px; z-index: 10; background: var(--ink); color: var(--bg); padding: 12px }
@@ -146,6 +147,16 @@ creature-trex .creature__bar button { min-height: 44px; margin-right: 18px; padd
 .moves circle { fill: currentColor }
 .moves [data-move='out'] { margin-left: 8px }
 .moves a { margin-left: 12px; padding: 2px 7px; background: var(--bg); font-weight: 500; text-decoration: none; font-size: 14px }
+
+/* The old rules on the About page, with the request as the gap in them. The ratios hold the space until it is drawn. */
+.wall { display: block; width: 100%; aspect-ratio: 1104 / 429; margin-top: 32px }
+.wall-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; margin: 10px 0 44px; font-size: 14px }
+.wall-foot p { margin: 0 }
+.wall-foot button { flex: none; font-size: 15px }
+@media (max-width: 600px) {
+  .wall { aspect-ratio: 358 / 442 }
+  .wall-foot { flex-direction: column; align-items: flex-start }
+}
 
 /* Arm and earlier builds. The arm photo is black and white at the owner's request. */
 #arm img { filter: grayscale(1) }
