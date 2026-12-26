@@ -5,7 +5,8 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 ## Project rules
 
 - **Look before proposing.** Open the live site in Chrome before suggesting a design change.
-- **Mock first.** A new picture or layout is a mock-up with real data until the owner approves it. Then build it.
+- **Mock first, one section at a time.** A new picture or layout is a mock-up with real data until the owner approves it. Don't draw the next section until this one is approved.
+- **Show what the owner named.** If they ask for a dashboard, the dashboard is on screen, not behind a link. If you think something else is better, say so before drawing it.
 - **Work on a branch and open a pull request.** Pushing to `main` deploys the site. The owner merges.
 - **Check the built page**, not only the tests: run the `check-site` skill before opening the pull request.
 - **Remove what you replace** in the same pull request: components, styles, data, media, and copy that describes the old version.
@@ -30,7 +31,10 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 
 ## Design
 
-- One scrolling page plus About, no project pages. The hero is the 64 Pokemon games on the map of Kanto; each project below has one animation drawn from its own data.
+- One scrolling page plus About, no project pages. The hero is the 64 Pokemon games on the map of Kanto.
+- **Show the real thing.** A section shows the project itself: footage of it running, its own screen, a place drawn from its own files, or the text it produced. If none of those is worth looking at, use a few words and a link. Never invent a widget, diagram or chart to fill a section.
+- **Rejected as slop by the owner:** gray boxes or bars standing in for data, a timetable chart of the games, a made-up search box with results that reorder, a grid of little pages filling with lines, and the same heading, paragraph, links and widget for every project. Don't bring these back in another form.
+- Each section takes its layout from what it shows. If another project's content would fit the layout unchanged, start again.
 - White page, near-black in the system's dark theme, Geist. One red accent marks only what is live, picked or reached. No text under 13px, targets at least 44px.
 - The Marginalia brain is the brain-map skill's `brain.js`. `src/brain/moves.js` is changed from the skill so it never touches the address or history.
 - Old addresses redirect to the page's sections through `redirects` in `src/data/projects.ts`; the build gives each a noindexed file so it answers with a 200.
