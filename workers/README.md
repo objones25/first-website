@@ -1,6 +1,6 @@
 # Workers
 
-One Cloudflare Worker, `youtube-feed`, which stores and serves the YouTube agent's daily list for the `/projects/youtube-agent` page. It is an npm workspace with shared code in `shared/`, so another worker can be added beside it.
+One Cloudflare Worker, `youtube-feed`, which stores and serves the YouTube agent's daily list for the home page's YouTube section. It is an npm workspace with shared code in `shared/`, so another worker can be added beside it.
 
 | Worker | Auth | Serves |
 | --- | --- | --- |
