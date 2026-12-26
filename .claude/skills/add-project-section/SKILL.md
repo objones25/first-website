@@ -1,15 +1,35 @@
 ---
 name: add-project-section
-description: Adds a project to the home page, or replaces the picture a section or the hero shows, from recorded data to pull request. Use when the user wants a new project on the site, a section or the hero redesigned, or a different animation for a project.
+description: Adds a project to the home page, or redraws a section or the hero, from looking at the real project to an open pull request, and writes the section's copy. Use when the user wants a new project on the site, a section or the hero redesigned, a different picture for a project, or section text rewritten.
 ---
 
 # Add or redraw a project section
 
-1. **Look at the live page first**, in Chrome, before proposing anything. A proposal made from the code alone was turned down as making no sense.
-2. **Find what the project recorded**, and what its picture should be, with the `objones:project-showcase` skill.
-3. **Mock it up as one page with the real data and wait for the user's approval.** For the Pokemon hero, gray boxes read as "AI slop" and a chart was "a graph instead of a map"; the drawing made from the game's own map data was approved.
-4. **Extract the data** with a function and a flag in `scripts/extract-data.py`, and list its source in the `update-site-data` skill. Logic that can be wrong gets a test beside it, like `scripts/test_kanto.py`. Compare the output with the approved mock's data.
-5. **Build it**: a component in `src/components/home/`, its data's type in `types.ts`, a `<section id>` in `src/pages/Home.tsx`, styles in `src/index.css`. Start animations with `useSeen` and give `reducedMotion()` the finished state.
-6. **Remove what it replaced**: component, styles, data fields, media files, and copy elsewhere that describes the old picture.
-7. If the project had its own address, add it to `redirects` in `src/data/projects.ts`. If the CV lists the project, check that the two agree.
-8. Check the copy with the Pangram MCP server, then run the `check-site` skill.
+Read [examples.md](examples.md) first: what the owner approved, what they rejected, and their words. Nothing on its rejected list comes back in another form.
+
+Copy this checklist and tick it off:
+
+```text
+- [ ] 1. Looked at the live page in Chrome
+- [ ] 2. Opened the real project: ran it, played it or read its output
+- [ ] 3. Mock-up of this one section, real data, checked against examples.md
+- [ ] 4. Owner approved it
+- [ ] 5. Built, and what it replaced removed
+- [ ] 6. check-site passes
+- [ ] 7. This skill and examples.md updated with what the owner said
+```
+
+**1 and 2. Look.** Choose what to show from the running project, not from its data files. Starting from the data and asking what could be drawn produced every rejected mock-up. The `objones:film-the-app` skill records a running app.
+
+**3. Mock up.** Open. Any layout, as long as it comes from this project. Take a screenshot and compare it with the rejected list and the copy pairs in `examples.md`. If anything matches, go back to step 2 and pick something else to show. Publish the mock-up as a private artifact.
+
+**4. Approval.** A comment on one sentence is not approval of the rest. Fix the sentence and ask about the design.
+
+**5. Build.**
+- Data: a function and flag in `scripts/extract-data.py`, its source listed in the `update-site-data` skill, its type in `types.ts`. Compare the output with the approved mock-up's data.
+- Component in `src/components/home/`, `<section id>` in `src/pages/Home.tsx`, styles in `src/index.css`. Logic that can be wrong goes in `src/lib/` or `scripts/` with a test written first, like `src/lib/edits.test.ts`.
+- Start animations with `useSeen`, and show the finished state when `reducedMotion()` is true. Anything that keeps moving needs a pause button.
+- Remove the old component, styles, data fields, media and copy.
+- Add the project's old address, if it had one, to `redirects` in `src/data/projects.ts`. Check that the CV agrees.
+
+**6. Check.** Run the copy through the Pangram MCP server. It is a hint, not a gate: the owner's own words score best, so use them. Then run `check-site`. If it finds something, fix it and run it again.

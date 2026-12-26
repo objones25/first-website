@@ -5,10 +5,11 @@ import { Feed } from '@/components/home/Feed'
 import { Footage } from '@/components/home/Footage'
 import { KantoMap } from '@/components/home/KantoMap'
 import { Ladder } from '@/components/home/Ladder'
+import { GALLERY, Library } from '@/components/home/Library'
 import { MarginaliaBrain } from '@/components/home/MarginaliaBrain'
 import { Packing } from '@/components/home/Packing'
-import { Ranks } from '@/components/home/Ranks'
-import type { LlmData, MarginaliaData, PokemonData, RetrievalCase } from '@/components/home/types'
+import { Rewrites } from '@/components/home/Rewrites'
+import type { LlmData, MarginaliaData, PokemonData, Rewrite } from '@/components/home/types'
 import { earlier } from '@/data/projects'
 import { pageMeta } from '@/data/pageMeta'
 import { profile } from '@/data/profile'
@@ -35,12 +36,23 @@ export default function Home() {
   useDocumentMeta(pageMeta.home)
   const pokemon = useData<PokemonData>('pokemon')
   const llm = useData<LlmData>('llm')
-  const retrieval = useData<RetrievalCase[]>('retrieval')
+  const retrieval = useData<Rewrite[]>('retrieval')
   const marginalia = useData<MarginaliaData>('marginalia')
   const { hash } = useLocation()
-  // Old project addresses land here with the section's #id; go to it once it exists.
+  // Old project addresses land here with the section's #id. The sections above it grow as their data
+  // loads, so hold it in place until the visitor moves.
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    const section = hash && document.getElementById(hash.slice(1))
+    if (!section) return
+    const hold = new ResizeObserver(() => section.scrollIntoView())
+    hold.observe(document.body)
+    const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    const release = () => {
+      hold.disconnect()
+      moves.forEach(type => removeEventListener(type, release))
+    }
+    moves.forEach(type => addEventListener(type, release, { passive: true }))
+    return release
   }, [hash])
   const hm01 = pokemon.data?.games.map(([step]) => step).filter((h): h is number => h !== null).sort((a, b) => a - b)
 
@@ -69,9 +81,16 @@ export default function Home() {
         <div>
           <Wait loaded={pokemon}>{d => <Ladder story={d.story} />}</Wait>
           <p className="note">Logged every 5M steps over 400M. Run9 started from run6's weights, so the early towns are there almost at once; HM01 waits until about 145M, then jumps. No game teaches Cut or beats Lt. Surge.</p>
-          <video className="clip pixel" src="/projects/pokemon-red-ppo/run9-seed0.mp4" poster="/projects/pokemon-red-ppo/run9-seed0-poster.png" controls muted playsInline preload="none" />
-          <p className="note">Seed 0 of the final policy, from the start to just after HM01.</p>
         </div>
+      </div></section>
+
+      <section id="library"><div className="wrap">
+        <div className="text">
+          <h2>Atelier</h2>
+          <p className="dim">A plugin I made for Claude Code, to get Claude to be more creative with its designs. The dinosaur is one of its pieces. It's walking on the gallery, where you can open the rest.</p>
+          <Links links={[['Open the gallery', GALLERY], ['Atlas', `${GALLERY}atlas.html`], ['Code', 'https://github.com/objones25/atelier']]} />
+        </div>
+        <Library />
       </div></section>
 
       <section id="llm"><div className="wrap split">
@@ -93,19 +112,13 @@ export default function Home() {
         )}</Wait>
       </div></section>
 
-      <section id="retrieval"><div className="wrap split">
-        <div className="text">
-          <h2>Deep Retrieval</h2>
-          <p className="dim">Does counting repeated query terms change what an RL query rewriter learns? A CMPSC 291A team project. A 3B model rewrites the query, BM25 searches 800,000 MS MARCO passages with it, and the reward is where the right passage lands.</p>
-          <div className="figs">
-            <div className="fig"><b>0.258</b><span>untrained model, nDCG@10</span></div>
-            <div className="fig"><b>0.388</b><span>original query</span></div>
-            <div className="fig"><b className="acc">0.397</b><span>after PPO</span></div>
-          </div>
-          <p className="note">From the demo, over 2,305 MS MARCO-Science dev queries.</p>
-          <Links links={[['Open the demo', 'https://objones25.github.io/drbm25/'], ['Report', '/projects/deep-retrieval/final-report.pdf'], ['Code', 'https://github.com/objones25/drbm25']]} />
+      <section id="retrieval" aria-labelledby="retrieval-name"><div className="wrap">
+        <Wait loaded={retrieval}>{d => <Rewrites rows={d} />}</Wait>
+        <div className="text wide after">
+          <h2 id="retrieval-name">Deep Retrieval</h2>
+          <p className="dim">For CMPSC 291A, my team trained a 3B model with PPO to rewrite search queries so that the right passage ranks higher. The red is what it changed, and the crossing out shows how it learned to remove words.</p>
+          <Links links={[['Demo', 'https://objones25.github.io/drbm25/'], ['Report', '/projects/deep-retrieval/final-report.pdf'], ['Code', 'https://github.com/objones25/drbm25']]} />
         </div>
-        <Wait loaded={retrieval}>{d => <Ranks cases={d} />}</Wait>
       </div></section>
 
       <section id="youtube"><div className="wrap">

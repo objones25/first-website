@@ -24,6 +24,10 @@ YOUTUBE_LIST_RUN = "20261222-000110-d25b"
 ANSWERS = [4, 1, 99, 43, 114, 109, 185]
 ANSWER_TOKENS_MAX = 70
 PACKING_ROWS = 24
+# Picked by hand from the demo's showcase, including two the rewrite made worse.
+QUESTIONS = ("how does consumstion of electricity is mesured", "what food is fibre found in", "what shape is a vertice",
+             "how far are the crust and mantle", "what are properties of ponstel",
+             "what does it mean to say that a population cycles?")
 # Milestones shown filling up over training, in story order.
 STORY = ("viridian_city", "pewter_city", "beat_brock", "mt_moon", "cerulean_city", "beat_misty", "got_ss_ticket",
          "vermilion_city", "ss_anne", "got_hm01", "has_poke_ball", "knows_cut", "beat_lt_surge")
@@ -90,11 +94,12 @@ def llm(root):
 
 
 def retrieval(root):
-    """The demo's showcase queries: each version of the query and where the relevant passage ranked."""
+    """Picked questions, the rewrite by the model trained on standard BM25, and the relevant passage's rank for each."""
+    sources = {e["query"]: e["sources"] for e in load(root / "demo/site/showcase.json")["examples"]}
     write("retrieval.json", [
-        {"query": e["query"], "ranks": {k: v.get("rank_normal") for k, v in e["sources"].items()},
-         "rewrites": {k: v["rewrite"] for k, v in e["sources"].items()}}
-        for e in load(root / "demo/site/showcase.json")["examples"]
+        {"query": q, "rewrite": sources[q]["normal"]["rewrite"],
+         "before": sources[q]["original"]["rank_normal"], "after": sources[q]["normal"]["rank_normal"]}
+        for q in QUESTIONS
     ])
 
 
