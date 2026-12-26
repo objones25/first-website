@@ -69,8 +69,6 @@ export default function Home() {
         <div>
           <Wait loaded={pokemon}>{d => <Ladder story={d.story} />}</Wait>
           <p className="note">Logged every 5M steps over 400M. Run9 started from run6's weights, so the early towns are there almost at once; HM01 waits until about 145M, then jumps. No game teaches Cut or beats Lt. Surge.</p>
-          <video className="clip pixel" src="/projects/pokemon-red-ppo/run9-seed0.mp4" poster="/projects/pokemon-red-ppo/run9-seed0-poster.png" controls muted playsInline preload="none" />
-          <p className="note">Seed 0 of the final policy, from the start to just after HM01.</p>
         </div>
       </div></section>
 

@@ -62,7 +62,6 @@ section { padding: 88px 0; border-top: 1px solid var(--line) }
 .models a { padding: 6px 0 }
 .models span { display: block; color: var(--ink2); font-size: 14px }
 .clip { display: block; width: 100%; margin-top: 40px; border-radius: 12px; background: #000 }
-.clip.pixel { image-rendering: pixelated }
 
 /* Hero: the map fills the first screen, with the text and footage over its empty left side */
 .hero { --gutter: max(24px, calc(50vw - 596px)); position: relative; height: clamp(630px, calc(100svh - 52px), 850px); overflow: clip }
