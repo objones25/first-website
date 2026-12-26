@@ -2,10 +2,11 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Answers } from '@/components/home/Answers'
 import { Feed } from '@/components/home/Feed'
+import { Footage } from '@/components/home/Footage'
+import { KantoMap } from '@/components/home/KantoMap'
 import { Ladder } from '@/components/home/Ladder'
 import { MarginaliaBrain } from '@/components/home/MarginaliaBrain'
 import { Packing } from '@/components/home/Packing'
-import { Race } from '@/components/home/Race'
 import { Ranks } from '@/components/home/Ranks'
 import type { LlmData, MarginaliaData, PokemonData, RetrievalCase } from '@/components/home/types'
 import { earlier } from '@/data/projects'
@@ -41,23 +42,24 @@ export default function Home() {
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
   }, [hash])
-  const hm01 = pokemon.data?.seeds.map(s => s[0]).filter((h): h is number => h !== null).sort((a, b) => a - b)
+  const hm01 = pokemon.data?.games.map(([step]) => step).filter((h): h is number => h !== null).sort((a, b) => a - b)
 
   return (
     <>
-      <div className="wrap hero">
+      <div className="hero">
         <div className="intro">
           <h1>{profile.name}</h1>
-          <p className="lead">{profile.lead}</p>
-          <p className="status"><span className="dot" />{profile.seeking}</p>
+          <p>{profile.lead}</p>
+          <p className="dim">{profile.seeking}</p>
         </div>
-        <Wait loaded={pokemon}>{d => <Race data={d} />}</Wait>
+        <Footage />
+        <Wait loaded={pokemon}>{d => <KantoMap data={d} />}</Wait>
       </div>
 
       <section id="pokemon"><div className="wrap split">
         <div className="text">
           <h2>Pokemon Red, played by PPO</h2>
-          <p className="dim">The race above is the final policy, frozen, on 64 seeds. Each line joins the doors one game walked through. Nine training runs got it from Pallet Town to HM01.</p>
+          <p className="dim">The map above is the final policy, frozen, on 64 seeds. Each dot moves between the doors and map edges its game went through. Nine training runs got it from Pallet Town to HM01.</p>
           <div className="figs">
             <div className="fig"><b><span className="acc">{hm01?.length ?? '–'}</span> of 64</b><span>games reach HM01</span></div>
             <div className="fig"><b>{hm01 ? hm01[Math.floor(hm01.length / 2)].toLocaleString() : '–'}</b><span>median step at which they get it</span></div>
@@ -66,9 +68,9 @@ export default function Home() {
         </div>
         <div>
           <Wait loaded={pokemon}>{d => <Ladder story={d.story} />}</Wait>
-          <p className="note">Logged every 5M steps over 400M. Run9 started from run6's weights, so the early towns are there almost at once; HM01 waits until about 145M, then jumps. Nothing past it is ever reached.</p>
+          <p className="note">Logged every 5M steps over 400M. Run9 started from run6's weights, so the early towns are there almost at once; HM01 waits until about 145M, then jumps. No game teaches Cut or beats Lt. Surge.</p>
           <video className="clip pixel" src="/projects/pokemon-red-ppo/run9-seed0.mp4" poster="/projects/pokemon-red-ppo/run9-seed0-poster.png" controls muted playsInline preload="none" />
-          <p className="note">Seed 0 of the final policy, start to HM01.</p>
+          <p className="note">Seed 0 of the final policy, from the start to just after HM01.</p>
         </div>
       </div></section>
 

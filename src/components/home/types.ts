@@ -1,9 +1,9 @@
 // The shapes scripts/extract-data.py writes to public/data.
 export interface PokemonData {
-  tiles: [number, number][]
-  towns: [string, number, number][]
-  // Step HM01 was first held (null if never), then [step, x, y] for each door walked through.
-  seeds: [number | null, [number, number, number][]][]
+  // The last step the map plays to.
+  end: number
+  // Step HM01 was first held (null if never), then [step, x, y] for each door or map edge gone through outdoors.
+  games: [number | null, [number, number, number][]][]
   story: { steps: number[]; rows: [string, number[]][] }
 }
 
