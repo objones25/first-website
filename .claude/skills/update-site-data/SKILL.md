@@ -12,10 +12,15 @@ Needs `ffmpeg` for videos (`brew install ffmpeg`), Google Chrome for share image
 | Flag | Source on this machine |
 | --- | --- |
 | `--pokemon` | `/Volumes/External_Hard_Drive/Python_Projects/pokemon-red-ppo` (external drive; ask the user to plug it in if missing). Also redraws `kanto.png`, the hero's map. The ROM in that folder never goes into this repo or any upload |
-| `--llm` | `~/Python_Projects/llm-from-scratch-v2` (reads `.health_report/out` and `artifacts/padding_example.json`) |
 | `--retrieval` | `/Volumes/External_Hard_Drive/Python_Projects/deep-retrieval-CS291A` (reads `demo/site/showcase.json`; the questions shown are `QUESTIONS` in the script) |
 | `--youtube` | `~/Python_Projects/youtube-agent/data/youtube_agent.sqlite` |
 | `--marginalia` | the app's own database under `~/Library/Application Support/Marginalia/` |
+
+The language model section's `llm.json` comes from `scripts/attention.py`, which runs both models with the project's own Python (needs the external drive for the first model's weights) and stops if either no longer writes its recorded answer:
+
+```bash
+cd ~/Python_Projects/llm-from-scratch-v2 && PYTHONPATH=src .venv/bin/python ~/Website/scripts/attention.py /Volumes/External_Hard_Drive/Python_Projects/llm-training/dpo-checkpoints/step_176.pt
+```
 
 Run only the flags whose project changed; each writes one file in `public/data/`. Check the numbers the copy quotes still match (for example the HM01 count and median step) and fix the copy in `src/pages/Home.tsx` if they moved. Then run `check-site`; if a section looks wrong with the new data, fix it before committing.
 

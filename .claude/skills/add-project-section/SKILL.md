@@ -19,9 +19,13 @@ Copy this checklist and tick it off:
 - [ ] 7. This skill and examples.md updated with what the owner said
 ```
 
-**1 and 2. Look.** Choose what to show from the running project, not from its data files. Starting from the data and asking what could be drawn produced every rejected mock-up. The `objones:film-the-app` skill records a running app.
+**1 and 2. Look.** Choose what to show from the running project, not from its data files. Starting from the data and asking what could be drawn produced most of the rejected mock-ups. Ask the owner why they built it and what a stranger should take from it, because the section exists to answer that. The `objones:film-the-app` skill records a running app.
 
-**3. Mock up.** Open. Any layout, as long as it comes from this project. Take a screenshot and compare it with the rejected list and the copy pairs in `examples.md`. If anything matches, go back to step 2 and pick something else to show. Publish the mock-up as a private artifact.
+**3. Mock up.** Open. Any layout, as long as it comes from this project. Draw the thing itself, never a metaphor for it. If a stranger would ask what the picture has to do with the project, or needs the caption to read it, pick something else. A drawing animates once and stays; only footage and live pieces like the dinosaur keep moving. Atelier and other design plugins are for inspiration; don't paste in their pieces. If two answers or results are shown side by side, check the rest of the results and tell the owner when the pair flatters one of them.
+
+Write the words with the `objones:describe-my-work` skill and show them to the owner in the chat, apart from the design.
+
+Take a screenshot and compare it with the rejected list and the copy pairs in `examples.md`. If anything matches, go back to step 2 and pick something else to show. After two rejected ideas, stop drawing and ask what the owner wants people to see. Publish the mock-up as a private artifact.
 
 **4. Approval.** A comment on one sentence is not approval of the rest. Fix the sentence and ask about the design.
 

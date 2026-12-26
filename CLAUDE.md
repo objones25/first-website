@@ -33,6 +33,7 @@ When to decide and when to ask:
 - If the owner approves a design and changes only its words, fix the words and build it.
 - If the owner comments on only part of a design, the rest is not approved yet: fix that part and ask.
 - If the owner names what to show, show that on screen, not behind a link. Say so before drawing something else.
+- If the owner says stop, stop building and settle what they raised in the chat first.
 - If a fact isn't in a project repo or from the owner, ask or leave it out.
 - If something is replaced, remove its component, styles, data, media and copy in the same pull request.
 
@@ -42,6 +43,7 @@ Keep audits, plans, mock-ups and notes out of the repo.
 
 - No invented claims, numbers, dates or courses. Facts come from `src/data/profile.ts`, the project repos and the owner.
 - The owner's email is `profile.email`. Never write it anywhere else, except `cv/cv.tex`, which can't import it. Never put the owner's personal Gmail or phone number in the repo.
+- Say why the owner built it, in their words. Leave out what a project cost.
 - Course codes use `CMPSC`, not `CS`.
 - `youtube-agent` and `marginalia` are private repos: never link to them. Don't show the YouTube agent's marking form, watch history or marks; the `reason` text on each video is fine (owner, 2026-12-24).
 - `deep-retrieval` is a team paper: show the PDF, the demo, the team line and the demo's own numbers, and add no findings of your own (owner, 2026-12-24). That the model learned to remove words is the owner's line (2026-12-26).
@@ -50,7 +52,7 @@ Keep audits, plans, mock-ups and notes out of the repo.
 
 ## Design
 
-- **Show the real thing**: footage of the project running, its own screen, a place drawn from its own files, or the text it produced. If none is worth looking at, use a few words and a link. Never invent a widget, diagram or chart to fill a section.
+- **Show the real thing**: footage of the project running, its own screen, a place drawn from its own files, or the text it produced. If none is worth looking at, use a few words and a link. Never invent a widget, diagram, chart or metaphor to fill a section. A stranger should see what the picture has to do with the project without reading a caption.
 - Each section takes its layout from what it shows. If another project's content would fit unchanged, start again.
 - White page, near-black in the system's dark theme, Geist. One red accent marks only what is live, picked, reached or corrected. No green. No text under 13px, targets at least 44px.
 

@@ -29,4 +29,5 @@ Needs Google Chrome; `CHROME_PATH` points the script at another copy. If any ste
 - Marks showing before an animation starts, such as red dots where the pen strokes will be. Catch them by jumping to the section and taking a screenshot at once.
 - Red on something that is not live, picked or reached.
 - Text laid over a picture or above a line (the red corrections, the Atelier text) at 390, 768, 900 and 1100px wide. The dinosaur's tail ran into the text at 900.
+- A canvas or SVG sized from its parent's `clientWidth`, which counts padding: the language model's arcs ran 48px past the text and scrolled phones sideways.
 - With reduced motion, each animation showing its finished state and the hero clip paused.

@@ -1,13 +1,12 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Answers } from '@/components/home/Answers'
+import { Attention } from '@/components/home/Attention'
 import { Feed } from '@/components/home/Feed'
 import { Footage } from '@/components/home/Footage'
 import { KantoMap } from '@/components/home/KantoMap'
 import { Ladder } from '@/components/home/Ladder'
 import { GALLERY, Library } from '@/components/home/Library'
 import { MarginaliaBrain } from '@/components/home/MarginaliaBrain'
-import { Packing } from '@/components/home/Packing'
 import { Rewrites } from '@/components/home/Rewrites'
 import type { LlmData, MarginaliaData, PokemonData, Rewrite } from '@/components/home/types'
 import { earlier } from '@/data/projects'
@@ -24,13 +23,6 @@ function Wait<T>({ loaded, children }: { loaded: Loaded<T>; children: (data: T) 
   if (loaded.data) return <>{children(loaded.data)}</>
   return <p role="status" className="note">{loaded.error ? `The recorded data did not load (${loaded.error}). Reloading the page usually fixes it.` : 'Loading the recorded data'}</p>
 }
-
-const MODELS: [string, string, string][] = [
-  ['Second model, chat', 'the one to use', 'https://huggingface.co/objones25/llm-from-scratch-479m-v2-sft'],
-  ['Second model, base', 'continues text', 'https://huggingface.co/objones25/llm-from-scratch-479m-v2-base'],
-  ['Second model, distilled', "trained on OLMo 2 1B Instruct's answers; loops more", 'https://huggingface.co/objones25/llm-from-scratch-479m-v2-distill'],
-  ['First model', 'code in llm-from-scratch', 'https://huggingface.co/objones25/llm-from-scratch-479m-v1'],
-]
 
 export default function Home() {
   useDocumentMeta(pageMeta.home)
@@ -87,29 +79,31 @@ export default function Home() {
       <section id="library"><div className="wrap">
         <div className="text">
           <h2>Atelier</h2>
-          <p className="dim">A plugin I made for Claude Code, to get Claude to be more creative with its designs. The dinosaur is one of its pieces. It's walking on the gallery, where you can open the rest.</p>
+          <p className="dim">I made this plugin to get Claude Code to be more creative with its designs. The dinosaur is one of its pieces and it's walking on the gallery where you can open the rest.</p>
           <Links links={[['Open the gallery', GALLERY], ['Atlas', `${GALLERY}atlas.html`], ['Code', 'https://github.com/objones25/atelier']]} />
         </div>
         <Library />
       </div></section>
 
-      <section id="llm"><div className="wrap split">
-        <div className="text">
-          <h2>The same language model, trained twice</h2>
-          <p className="dim">I trained my language model a second time. The first run padded every document out to a full row; the second packed documents end to end. Below are both chat models answering the same prompts.</p>
-          <Links links={[['Open the dashboard', 'https://objones25.github.io/llm-from-scratch-v2/'], ['Code', 'https://github.com/objones25/llm-from-scratch-v2']]} />
-          <div className="models">
-            <h3>Weights on Hugging Face</h3>
-            {MODELS.map(([label, note, href]) => <a key={href} href={href}>{label}<span>{note}</span></a>)}
-          </div>
+      <section id="llm"><div className="wrap">
+        <div className="text wide">
+          <h2>A language model from scratch</h2>
+          <p className="dim">I use transformers every day when I ask AI a question or get help with my code, and I wanted to build one.</p>
+          <p className="dim">I built my <a href="https://github.com/objones25/llm-from-scratch">first model</a> after watching Stanford's <a href="https://cme295.stanford.edu/">CME 295</a> to test my understanding of the material. I got it working after a lot of bugs and restarted runs.</p>
         </div>
-        <Wait loaded={llm}>{d => (
-          <div>
-            <Packing packing={d.packing} />
-            <Answers answers={d.answers} />
-            <p className="note">Recorded answers from the dashboard's 200 comparison prompts, cut at 70 tokens. The second model finished 113 of the 200 answers on its own; the first finished 143.</p>
-          </div>
-        )}</Wait>
+        <Wait loaded={llm}>{d => <Attention answer={d.first} />}</Wait>
+        <div className="text wide gap-top">
+          <p className="dim">After a quarter of grad school and months of experimenting with Claude and learning about AI, I looked back at my first model and knew I could do much better. The <a href="https://github.com/objones25/llm-from-scratch-v2">second one</a> was a smooth, simple process that turned out well on basically the first try.</p>
+        </div>
+        <Wait loaded={llm}>{d => <Attention answer={d.second} />}</Wait>
+        <p className="small dim gap-top">The red arcs show which words the model looked at to write the word in red. Pick another word to see its arcs.</p>
+        <Links links={[
+          ['Training dashboard', 'https://objones25.github.io/llm-from-scratch-v2/'],
+          ['First model weights', 'https://huggingface.co/objones25/llm-from-scratch-479m-v1'],
+          ['Second model, base', 'https://huggingface.co/objones25/llm-from-scratch-479m-v2-base'],
+          ['Second model, chat', 'https://huggingface.co/objones25/llm-from-scratch-479m-v2-sft'],
+          ['Second model, distilled', 'https://huggingface.co/objones25/llm-from-scratch-479m-v2-distill'],
+        ]} />
       </div></section>
 
       <section id="retrieval" aria-labelledby="retrieval-name"><div className="wrap">

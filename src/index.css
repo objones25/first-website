@@ -56,10 +56,6 @@ section { padding: 88px 0; border-top: 1px solid var(--line) }
 .fig > span { color: var(--ink2); font-size: 14px }
 .links { display: flex; gap: 8px 20px; flex-wrap: wrap }
 .links a { display: inline-flex; align-items: center; min-height: 44px }
-.models { display: flex; flex-direction: column; gap: 4px; font-size: 15px }
-.models h3 { margin-bottom: 4px }
-.models a { padding: 6px 0 }
-.models span { display: block; color: var(--ink2); font-size: 14px }
 .clip { display: block; width: 100%; margin-top: 40px; border-radius: 12px; background: #000 }
 
 /* Hero: the map fills the first screen, with the text and footage over its empty left side */
@@ -104,20 +100,8 @@ creature-trex .creature__bar button { min-height: 44px; margin-right: 18px; padd
 .window { display: block; position: relative; border-radius: 10px; overflow: hidden; outline: 1px solid var(--line) }
 .window video { display: block; width: 100%; height: auto }
 
-/* LLM */
-.pack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px }
-.pack h3 span { color: var(--ink2); font-weight: 400 }
-.rows { display: flex; flex-direction: column; gap: 3px; margin-top: 12px }
-.row { display: flex; height: 9px; gap: 1px; overflow: hidden; border-radius: 2px }
-.seg, .pad { height: 100%; transform-origin: left; transform: scaleX(0); transition: transform .7s var(--ease) }
-.seg { background: var(--ink) }
-.pad { background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 5px) }
-.on .seg, .on .pad { transform: scaleX(1) }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-top: 12px }
-.chips button { flex: none; font-size: 14px }
-.answers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 20px }
-.answers h3 { font-weight: 400 }
-.answers p { min-height: 7.5em; white-space: pre-wrap }
+/* Language model: the answer and its arcs are drawn on one canvas */
+.attention { display: block; touch-action: pan-y }
 
 /* Deep Retrieval: a copy editor's red pen */
 .edits th, .edits td { padding: 0 0 34px; border: 0; color: inherit; vertical-align: baseline }
@@ -205,7 +189,6 @@ td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-a
 @media (max-width: 860px) {
   .split, .pair, .about { grid-template-columns: minmax(0, 1fr); gap: 32px }
   .split > .text { position: static }
-  .pack, .answers { grid-template-columns: minmax(0, 1fr) }
   .stage { height: 460px }
   section { padding: 64px 0 }
   .wrap, .bar { padding-left: 16px; padding-right: 16px }
