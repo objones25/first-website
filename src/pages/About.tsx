@@ -15,14 +15,21 @@ export default function About() {
           height={800}
         />
         <div className="text">
-          <h1>About</h1>
+          <h1>I'm always building something</h1>
           <p>
-            I'm a first-year CS master's student at UC Santa Barbara, with an applied math degree from UCLA. Most of
-            what I build is reinforcement learning: the largest project here is a PPO agent for Pokemon Red, where
-            nine training runs went into working out what each reward term taught the agent. I'm building an SO-101
-            arm next, to start on imitation learning with real hardware.
+            Most of it is stuff I want to use myself, like an agent that picks out good YouTube videos because my feed
+            kept filling up with clickbait.
           </p>
-          <p>{profile.seeking}. {profile.location}.</p>
+          <p>
+            I'd like to do that for clients. When someone brings me a problem and asks for an agent, I want to know
+            whether something simpler would solve it. At a startup called PlungeAI, one client had someone looking up
+            prices by hand and typing them into a spreadsheet. I built an app that checked their prices and a
+            competitor's and emailed what changed that week, and they used it instead.
+          </p>
+          <p>
+            I'm a computer science master's student at UC Santa Barbara with a math degree from UCLA, and I'm mostly a
+            self-taught engineer. I'm looking for forward-deployed engineering roles and summer 2027 internships.
+          </p>
           <p className="links">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             {profile.cvHref && <a href={profile.cvHref}>CV (PDF)</a>}
