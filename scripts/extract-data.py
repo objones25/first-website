@@ -2,8 +2,10 @@
 
 Run by hand when a project has new results, then commit the output. Each flag writes one file:
 
-    python3 scripts/extract-data.py --pokemon DIR --llm DIR --retrieval DIR \
+    python3 scripts/extract-data.py --pokemon DIR --retrieval DIR \
         --youtube FILE.sqlite --marginalia
+
+The language model section's data comes from scripts/attention.py, which has to run the models.
 
 Everything written here is recorded data; nothing is simulated.
 """
@@ -20,10 +22,6 @@ OUT = PUBLIC / "data"
 KANTO_PNG = PUBLIC / "projects/pokemon-red-ppo/kanto.png"
 CURVE_POINTS_MAX = 110
 YOUTUBE_LIST_RUN = "20261222-000110-d25b"
-# Picked by hand from the 200 fixed prompts, including ones both models get wrong.
-ANSWERS = [4, 1, 99, 43, 114, 109, 185]
-ANSWER_TOKENS_MAX = 70
-PACKING_ROWS = 24
 # Picked by hand from the demo's showcase, including two the rewrite made worse.
 QUESTIONS = ("how does consumstion of electricity is mesured", "what food is fibre found in", "what shape is a vertice",
              "how far are the crust and mantle", "what are properties of ponstel",
@@ -76,23 +74,6 @@ def pokemon(root):
     })
 
 
-def llm(root):
-    """A real batch from each run, and both chat models answering the same prompts."""
-    out = root / ".health_report/out"
-    packing = load(root / "artifacts/padding_example.json")
-    prompts = {r["i"]: r["prompt"] for r in load(out / "behaviour_prompts.json")["rows"]}
-    text = {}
-    for r in load(out / "behaviour_tokens.json")["rows"]:
-        if r["model"] in ("old", "sft"):
-            cut = r["t"][:ANSWER_TOKENS_MAX]
-            text[(r["i"], r["model"])] = "".join(cut).strip() + ("…" if len(r["t"]) > len(cut) else "")
-    write("llm.json", {
-        "packing": {"length": packing["seq_len"], "unpacked": packing["unpacked_rows"][:PACKING_ROWS],
-                    "packed": packing["packed_rows"][:PACKING_ROWS]},
-        "answers": [{"prompt": prompts[i], "old": text[(i, "old")], "new": text[(i, "sft")]} for i in ANSWERS],
-    })
-
-
 def retrieval(root):
     """Picked questions, the rewrite by the model trained on standard BM25, and the relevant passage's rank for each."""
     sources = {e["query"]: e["sources"] for e in load(root / "demo/site/showcase.json")["examples"]}
@@ -133,15 +114,13 @@ def marginalia():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for flag in ("pokemon", "llm", "retrieval", "youtube"):
+    for flag in ("pokemon", "retrieval", "youtube"):
         parser.add_argument(f"--{flag}", type=Path)
     parser.add_argument("--marginalia", action="store_true", help="read the app's library database")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.pokemon:
         pokemon(args.pokemon)
-    if args.llm:
-        llm(args.llm)
     if args.retrieval:
         retrieval(args.retrieval)
     if args.youtube:

@@ -1,4 +1,4 @@
-// The shapes scripts/extract-data.py writes to public/data.
+// The shapes scripts/extract-data.py and scripts/attention.py write to public/data.
 export interface PokemonData {
   // The last step the map plays to.
   end: number
@@ -7,13 +7,17 @@ export interface PokemonData {
   story: { steps: number[]; rows: [string, number[]][] }
 }
 
-// A row of the batch: [document, positions of text, positions of padding] for each document in it.
-type BatchRow = [number, number, number][]
-
-export interface LlmData {
-  packing: { length: number; unpacked: BatchRow[]; packed: BatchRow[] }
-  answers: { prompt: string; old: string; new: string }[]
+// One model's answer to one question, and what it looked at to write it.
+export interface Answer {
+  tokens: string[]
+  // First and last + 1 token of the question itself; the other tokens before `prompt` are chat markers.
+  question: [number, number]
+  prompt: number
+  // For each written token, then each layer, then each head: [the token it looked at most, how strongly]
+  steps: [number, number][][][]
 }
+
+export interface LlmData { first: Answer; second: Answer }
 
 // Ranks of the one relevant passage; null when it is not in the top 1,000.
 export interface Rewrite { query: string; rewrite: string; before: number | null; after: number | null }
