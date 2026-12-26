@@ -15,14 +15,8 @@ export interface LlmData {
   answers: { prompt: string; old: string; new: string }[]
 }
 
-export type QueryVersion = 'original' | 'untrained' | 'normal' | 'count_once'
-
-export interface RetrievalCase {
-  query: string
-  // Rank of the relevant passage; null when it is not in the top 1,000.
-  ranks: Record<QueryVersion, number | null>
-  rewrites: Record<QueryVersion, string>
-}
+// Ranks of the one relevant passage; null when it is not in the top 1,000.
+export interface Rewrite { query: string; rewrite: string; before: number | null; after: number | null }
 
 export interface MarginaliaData {
   areas: Record<string, string>
