@@ -118,7 +118,7 @@ export default function Home() {
       <section id="youtube"><div className="wrap">
         <div className="text wide">
           <h2>A YouTube agent that picks my videos each morning</h2>
-          <p className="dim">Every morning it goes through up to 60 videos and emails me the ones most worth my time with a line on why it picked each one. It stops at ten videos or three hours, so there are often fewer than ten. This is its list.</p>
+          <p className="dim">My feed kept filling up with clickbait and I wanted an agent to pick out high-quality videos for me. Every morning it goes through up to 60 videos and emails me the ones most worth my time with a line on why it picked each one. It stops at ten videos or three hours, so there are often fewer than ten.</p>
         </div>
         <Feed />
       </div></section>
@@ -126,7 +126,7 @@ export default function Home() {
       <section id="marginalia"><div className="wrap split">
         <div className="text">
           <h2>Marginalia</h2>
-          <p className="dim">A Mac app that reads my files, keeps only claims it can quote from them, and maps how they connect. Each circle in the brain is one insight, placed by subject; each line is a link the app found between two.</p>
+          <p className="dim">I wanted one place where I could easily find my way around the notes I've gathered over the years. This Mac app reads them, pulls out ideas it can back up with a quote and maps how they connect. Each circle in the brain is one idea and each line is a link the app found between two.</p>
         </div>
         <div>
           <Wait loaded={marginalia}>{d => <MarginaliaBrain data={d} />}</Wait>

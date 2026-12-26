@@ -41,13 +41,13 @@
 \entry{AI Systems Engineer, PlungeAI}{Nov 2024 - Apr 2026}{%
   \textit{Remote. One of 4 engineers at a pre-seed startup building an agentic workflow platform}}
 \begin{itemize}
-  \item Worked directly with 2 clients, building custom workflows and agents for their use cases
-  \item Built a price-tracking app that a furniture retailer used in place of looking up prices by hand: it reads product links from a Google Sheet, scrapes the retailer's and a competitor's prices, and emails week-over-week changes
-  \item Built the platform's MCP server, exposing its agents and workflows as tools in Claude Desktop and Cursor
-  \item Built 20+ data adapters connecting the platform to services such as Brave Search, Firecrawl, Tavily and Slack
+  \item Worked directly with 2 clients, building custom workflows and agents for what each of them needed
+  \item A furniture retailer had someone looking up prices by hand and updating a spreadsheet. I built an app that checks their prices and a competitor's and emails what changed each week, and they used it instead
+  \item Our agents were writing convincing reports that turned out to be invented. I traced it to a data lookup that failed without raising an error, and wrote up the cause
   \item Tested the workflow engine with Claude Code, found that agents never received the results of earlier steps, and traced the cause to the engine code
-  \item Built demo workflows for prospective clients and taught the marketing co-founder to run them
-  \item Co-designed CNL, a YAML language that turns plain-English task descriptions into multi-agent workflows
+  \item Built the MCP server that runs the platform's agents and workflows from Claude Desktop and Cursor
+  \item Built 20+ data adapters connecting the platform to services such as Slack, Brave Search and Firecrawl
+  \item Built demos for prospective clients and taught the marketing co-founder to run them
 \end{itemize}
 
 \entrygap
@@ -58,16 +58,16 @@
 \end{itemize}
 
 \section*{Projects}
-\entry{Pokemon Red PPO}{\site{pokemon}}{%
-  Rebuilt a reinforcement learning agent for Pokemon Red with my own environment, rewards and training loop; after nine training runs it gets HM01 in 63 of 64 test episodes.}
-
-\entrygap
-\entry{LLM From Scratch}{\site{llm}}{%
-  Pretrained the same 479M-parameter language model a second time to measure what padding cost: the first run's batches held 39\% real text, the second packed documents to 100\%.}
+\entry{Marginalia}{\site{marginalia}}{%
+  I wanted one place to find my way around years of notes, so I built a Mac app that reads them, pulls out ideas it can back up with a quote and maps how they connect.}
 
 \entrygap
 \entry{YouTube Agent}{\site{youtube}}{%
-  Every morning it goes through up to 60 videos and emails me up to three hours of the ones most worth my time with a line on why it picked each one.}
+  My feed kept filling up with clickbait, so I built an agent that goes through up to 60 videos every morning and emails me up to three hours of the ones most worth watching with a line on why it picked each one.}
+
+\entrygap
+\entry{LLM From Scratch}{\site{llm}}{%
+  Built and trained a language model from scratch after watching Stanford's CME 295, then rebuilt it months later with what I had learned.}
 
 \section*{Education}
 \entry{University of California, Santa Barbara}{Sept 2026 - June 2028 (expected)}{%

@@ -43,7 +43,8 @@ Keep audits, plans, mock-ups and notes out of the repo.
 
 - No invented claims, numbers, dates or courses. Facts come from `src/data/profile.ts`, the project repos and the owner.
 - The owner's email is `profile.email`. Never write it anywhere else, except `cv/cv.tex`, which can't import it. Never put the owner's personal Gmail or phone number in the repo.
-- Say why the owner built it, in their words. Leave out what a project cost.
+- Start each project's text with why the owner built it, in their words. Leave out what a project cost.
+- Before writing about PlungeAI, read "Rules for using PlungeAI" in the owner's private job search repo (the `add-project-section` skill says where). Never name a client.
 - Course codes use `CMPSC`, not `CS`.
 - `youtube-agent` and `marginalia` are private repos: never link to them. Don't show the YouTube agent's marking form, watch history or marks; the `reason` text on each video is fine (owner, 2026-12-24).
 - `deep-retrieval` is a team paper: show the PDF, the demo, the team line and the demo's own numbers, and add no findings of your own (owner, 2026-12-24). That the model learned to remove words is the owner's line (2026-12-26).

@@ -161,6 +161,7 @@ creature-trex .creature__bar button { min-height: 44px; margin-right: 18px; padd
 .about { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 48px; align-items: start }
 .about img { width: 100%; height: auto; border-radius: 12px; display: block }
 .about .text { max-width: 42rem }
+.about h1 { font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 20px }
 .terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px }
 table { width: 100%; border-collapse: collapse; font-size: 15px }
 caption { text-align: left; padding-bottom: 8px; font-weight: 500 }
