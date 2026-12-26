@@ -11,6 +11,7 @@ Dates are when the owner said it. "Why" is Claude's reading unless it is in quot
 | Deep Retrieval | real questions with the model's rewrite marked in red pen | "I love that the crossing out shows that the policy learns to remove words" (2026-12-26) |
 | Language model | both models' answers to one question, with an arc from each written word to the words the model looked at | "the arcs are interesting but they get old fast maybe don't do token by token", then "approved" once they drew in one sweep and stayed still (2026-12-26) |
 | About: how I use Claude Code | "Fix it", readable only as the gap in a wall of rules from the owner's old skills, until the rules clear and it stands alone. The image is the negative-space skill's own: "you define the vase by shading everything that is not the vase" | "yes. That looks amazing" (2026-12-26) |
+| About: coursework and teaching | the same courses and grades, still, with each name as large as its column allows: solid for the graded term, outlined for the next | "yeah that's better" (2026-12-26) |
 
 What they share: the picture is the project's own output, and the picture makes the point before the text does.
 
@@ -28,6 +29,7 @@ What they share: the picture is the project's own output, and the picture makes 
 - A metaphor drawn around the project. A building: "a house makes no sense!!" Trains carrying training data: "what does a train have to do with a language model".
 - Widgets that were poor or out of context. This is about fit, not about where a piece came from: "You can use the widgets in the plugin. I just want high quality and for it to make sense." The train "looked really cool, but it didn't make any sense".
 - Four versions of a testing skill in columns, with a red line joining them: "I don't want a fucking timeline side by side comparison… There is nothing interesting about how the information is displayed". It showed the files. What worked came from the owner's next message, on why the rules existed and what replaced them: "Think about the philosophy. The imagery."
+- Course names that each acted out their subject (letters falling as particles, text decoding, a wave): "I don't want this to be animated. Just visually interesting. This looks unnecessary and is distracting."
 - Charts that need a caption to be read (attention drawn layer by layer, 26 hours of GPU power): "Stop showing bullshit slop that doesn't matter".
 - A film of the training dashboard: "I don't want the dashboard on the website as a demo". Link it.
 
