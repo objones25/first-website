@@ -87,7 +87,7 @@ export default function Home() {
       <section id="library"><div className="wrap">
         <div className="text">
           <h2>Atelier</h2>
-          <p className="dim">A plugin I made for Claude Code, to get Claude to be more creative with its designs. The dinosaur is one of its pieces. It's walking on the gallery, where you can open the rest.</p>
+          <p className="dim">I made this plugin to get Claude Code to be more creative with its designs. The dinosaur is one of its pieces and it's walking on the gallery where you can open the rest.</p>
           <Links links={[['Open the gallery', GALLERY], ['Atlas', `${GALLERY}atlas.html`], ['Code', 'https://github.com/objones25/atelier']]} />
         </div>
         <Library />
