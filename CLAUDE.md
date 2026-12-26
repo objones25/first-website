@@ -26,7 +26,7 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 1. **Look first.** Open the live site in Chrome before suggesting a design change.
 2. **Mock up one section** with real data. The next one waits until the owner approves this one.
 3. **Build it on a branch, run `check-site`, open a pull request.** Pushing to `main` deploys. The owner merges.
-4. **Refine the skill you used.** Each correction from the owner goes into that skill or its `examples.md`, in the same pull request, as the owner's words and what to do instead. Replace or shorten a line before adding one. A job done by hand twice becomes a skill.
+4. **Refine the skill you used.** Each correction from the owner goes into that skill or its `examples.md`, in the same pull request, as the owner's words and what to do instead. Tell the owner which of these files changed. Replace or shorten a line before adding one. A job done by hand twice becomes a skill.
 
 When to decide and when to ask:
 
@@ -59,6 +59,7 @@ Keep audits, plans, mock-ups and notes out of the repo.
 ## Traps
 
 - `public/data/*.json` is recorded, not simulated. `youtube.json` is one recorded day, shown only when the live feed is unset or fails, and labelled as such.
+- `useData` adds the build's id to each data address, so a returning visitor never gets new code with old data. Load data only through it.
 - An element with `id="atelier"` stops the atelier plugin's scripts from loading, so that section is `#library`.
 - `src/brain/moves.js` differs from the skill's copy so that it never touches the address or history.
 - Old addresses redirect through `redirects` in `src/data/projects.ts`; the build gives each a noindexed file so it answers with a 200.

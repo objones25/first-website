@@ -22,7 +22,7 @@ The language model section's `llm.json` comes from `scripts/attention.py`, which
 cd ~/Python_Projects/llm-from-scratch-v2 && PYTHONPATH=src .venv/bin/python ~/Website/scripts/attention.py /Volumes/External_Hard_Drive/Python_Projects/llm-training/dpo-checkpoints/step_176.pt
 ```
 
-Run only the flags whose project changed; each writes one file in `public/data/`. Check the numbers the copy quotes still match (for example the HM01 count and median step) and fix the copy in `src/pages/Home.tsx` if they moved. Then run `check-site`; if a section looks wrong with the new data, fix it before committing.
+Run only the flags whose project changed; each writes one file in `public/data/`. Check that what the copy says still matches the project (the HM01 count and median step, the YouTube agent's limits under `[rank]` in its `config.toml`) and fix `src/pages/Home.tsx` and `cv/cv.tex` if it moved. Then run `check-site`; if a section looks wrong with the new data, fix it before committing.
 
 ## Videos and the commit hook
 
