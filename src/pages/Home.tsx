@@ -117,8 +117,8 @@ export default function Home() {
 
       <section id="youtube"><div className="wrap">
         <div className="text wide">
-          <h2>A YouTube agent that picks my ten videos each morning</h2>
-          <p className="dim">Every morning it goes through up to 60 new videos and emails me the ten most worth my time, each with one line on why. This is its list.</p>
+          <h2>A YouTube agent that picks my videos each morning</h2>
+          <p className="dim">Every morning it goes through up to 60 videos and emails me the ones most worth my time with a line on why it picked each one. It stops at ten videos or three hours, so there are often fewer than ten. This is its list.</p>
         </div>
         <Feed />
       </div></section>

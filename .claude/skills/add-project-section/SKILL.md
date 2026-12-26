@@ -23,7 +23,7 @@ Copy this checklist and tick it off:
 
 **3. Mock up.** Open. Any layout, as long as it comes from this project. Draw the thing itself, never a metaphor for it. If a stranger would ask what the picture has to do with the project, or needs the caption to read it, pick something else. A drawing animates once and stays; only footage and live pieces like the dinosaur keep moving. Atelier and other design plugins are for inspiration; don't paste in their pieces. If two answers or results are shown side by side, check the rest of the results and tell the owner when the pair flatters one of them.
 
-Write the words with the `objones:describe-my-work` skill and show them to the owner in the chat, apart from the design.
+Write the words with the `objones:describe-my-work` skill and show them to the owner in the chat, apart from the design. Check each fact against the project's current code and settings and, if it has one, its live output, not against the old copy.
 
 Take a screenshot and compare it with the rejected list and the copy pairs in `examples.md`. If anything matches, go back to step 2 and pick something else to show. After two rejected ideas, stop drawing and ask what the owner wants people to see. Publish the mock-up as a private artifact.
 
@@ -37,3 +37,5 @@ Take a screenshot and compare it with the rejected list and the copy pairs in `e
 - Add the project's old address, if it had one, to `redirects` in `src/data/projects.ts`. Check that the CV agrees.
 
 **6. Check.** Run the copy through the Pangram MCP server. It is a hint, not a gate: the owner's own words score best, so use them. Then run `check-site`. If it finds something, fix it and run it again.
+
+**7. Record.** Put the owner's verdicts in `examples.md`, and a lesson that applies to every section in this file or `CLAUDE.md`, in the same pull request. Tell the owner which of these files changed and what they now say.

@@ -23,6 +23,8 @@ Needs Google Chrome; `CHROME_PATH` points the script at another copy. If any ste
 6. If a file in `public/data/` changed shape, check a returning visitor too: serve the live version with caching on, load it, then serve the new build at the same address and load it again. The language model redraw passed every other check and still crashed the live page this way.
 7. If something broke that this list would have missed, add it below.
 
+After the owner merges, wait for the deploy (`gh run list --branch main`), then open the live page in their Chrome, which still holds the last version's files. The crash after the language model redraw showed only there.
+
 ## What to look for
 
 - Labels on the map over a town, or over the intro text. The tall and narrow shots caught both.
