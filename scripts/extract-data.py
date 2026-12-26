@@ -2,11 +2,10 @@
 
 Run by hand when a project has new results, then commit the output. Each flag writes one file:
 
-    python3 scripts/extract-data.py --pokemon DIR --steps FILE --llm DIR --retrieval DIR \
+    python3 scripts/extract-data.py --pokemon DIR --llm DIR --retrieval DIR \
         --youtube FILE.sqlite --marginalia
 
---steps is one row per emulator step of seed 0's recorded episode: map id, x, y, then other columns
-this script ignores. Everything written here is recorded data; nothing is simulated.
+Everything written here is recorded data; nothing is simulated.
 """
 
 import argparse
@@ -14,16 +13,17 @@ import json
 import sqlite3
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "public" / "data"
+from kanto import Kanto
+
+PUBLIC = Path(__file__).resolve().parent.parent / "public"
+OUT = PUBLIC / "data"
+KANTO_PNG = PUBLIC / "projects/pokemon-red-ppo/kanto.png"
 CURVE_POINTS_MAX = 110
 YOUTUBE_LIST_RUN = "20261222-000110-d25b"
 # Picked by hand from the 200 fixed prompts, including ones both models get wrong.
 ANSWERS = [4, 1, 99, 43, 114, 109, 185]
 ANSWER_TOKENS_MAX = 70
 PACKING_ROWS = 24
-# Towns labelled on the map of Kanto.
-TOWNS = ("Pallet Town", "Viridian City", "Viridian Forest", "Pewter City", "Route 3", "Cerulean City", "Route 24",
-         "Vermilion City")
 # Milestones shown filling up over training, in story order.
 STORY = ("viridian_city", "pewter_city", "beat_brock", "mt_moon", "cerulean_city", "beat_misty", "got_ss_ticket",
          "vermilion_city", "ss_anne", "got_hm01", "has_poke_ball", "knows_cut", "beat_lt_surge")
@@ -49,32 +49,24 @@ def nice(name):
     return name.replace("_", " ").title().replace("Hm01", "HM01").replace("Ss ", "S.S. ").replace("Mt ", "Mt. ")
 
 
-def pokemon(root, steps_file):
-    """The final policy on 64 seeds, every tile they walked, and how run9 learned the story over 400M steps."""
+def pokemon(root):
+    """The final policy on 64 seeds: where each game walked, and how run9 learned the story over 400M steps."""
     run9 = root / "runs/analysis/run9"
-    by_id = {int(r["id"]): r for r in load(root / "src/pokered/data/map_data.json")["regions"]}
-    # map_names.json lists pret's constants in map id order
-    by_name = {name: by_id[i] for i, name in enumerate(load(root / "runs/analysis/map_names.json")) if i in by_id}
-    seeds, tiles = [], set()
+    kanto = Kanto(root)
+    games = []
     for path in sorted((run9 / "traces").glob("seed*.json"), key=lambda p: int(p.stem[4:])):
-        t = load(path)
-        hm01, doors = None, []
-        for e in t["events"]:
-            if e["kind"] == "flag" and e["flag"] == "EVENT_GOT_HM01" and hm01 is None:
-                hm01 = e["step"]
-            if e["kind"] == "map" and (r := by_name.get(e["to"])) and r["coordinates"][0] >= 0:
-                doors.append([e["step"], r["coordinates"][0] + e["xy"][0], r["coordinates"][1] + e["xy"][1]])
-        seeds.append([hm01, doors])
-    for map_id, x, y, *_ in load(steps_file):
-        r = by_id[map_id]
-        tiles.add((r["coordinates"][0] + x, r["coordinates"][1] + y))
-    towns = [[nice(r["name"]), r["coordinates"][0] + r["tileSize"][0] / 2, r["coordinates"][1] + r["tileSize"][1] / 2]
-             for r in by_id.values() if nice(r["name"]) in TOWNS]
+        events = load(path)["events"]
+        hm01 = next((e["step"] for e in events if e["kind"] == "flag" and e["flag"] == "EVENT_GOT_HM01"), None)
+        games.append([hm01, kanto.walk(events)])
+    # The map plays until the last game to get HM01 has it.
+    end = -(-max(hm01 for hm01, _ in games if hm01 is not None) // 1000) * 1000
+    games = [[hm01, [stop for stop in walk if stop[0] <= end]] for hm01, walk in games]
+    KANTO_PNG.write_bytes(kanto.terrain_png())
     rows = thin([r for r in sorted(load(run9 / "history.json"), key=lambda r: r["_step"])
                  if r.get("story/viridian_city_rate") is not None])
     label = lambda k: nice(k).replace("Beat ", "Beats ").replace("Got ", "Gets ")
     write("pokemon.json", {
-        "tiles": sorted(tiles), "towns": towns, "seeds": seeds,
+        "end": end, "games": games,
         "story": {"steps": [round(r["_step"] / 1e6, 1) for r in rows],
                   "rows": [[label(k), [round(r.get(f"story/{k}_rate") or 0, 3) for r in rows]] for k in STORY]},
     })
@@ -136,13 +128,13 @@ def marginalia():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for flag in ("pokemon", "steps", "llm", "retrieval", "youtube"):
+    for flag in ("pokemon", "llm", "retrieval", "youtube"):
         parser.add_argument(f"--{flag}", type=Path)
     parser.add_argument("--marginalia", action="store_true", help="read the app's library database")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    if args.pokemon and args.steps:
-        pokemon(args.pokemon, args.steps)
+    if args.pokemon:
+        pokemon(args.pokemon)
     if args.llm:
         llm(args.llm)
     if args.retrieval:
