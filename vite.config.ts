@@ -4,6 +4,7 @@ import { resolve } from 'path'
 import { prerenderRoutes } from './prerender/plugin.ts'
 
 export default defineConfig({
+  define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
   plugins: [react(), prerenderRoutes()],
   resolve: {
     alias: { '@': resolve(__dirname, 'src') },

@@ -20,7 +20,8 @@ Needs Google Chrome; `CHROME_PATH` points the script at another copy. If any ste
    Each frame's `scrollWidth` should equal its width.
 4. Open an address with a section in it (`/#retrieval`). The section's top line should sit 24px below the top of the window, and stay there while the data loads.
 5. Read the console for errors, then stop the preview and close the tab.
-6. If something broke that this list would have missed, add it below.
+6. If a file in `public/data/` changed shape, check a returning visitor too: serve the live version with caching on, load it, then serve the new build at the same address and load it again. The language model redraw passed every other check and still crashed the live page this way.
+7. If something broke that this list would have missed, add it below.
 
 ## What to look for
 

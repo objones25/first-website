@@ -13,10 +13,18 @@ const page = (load: () => Promise<{ default: React.ComponentType }>) => {
 
 const notFound = page(() => import('@/pages/NotFound'))
 
+// Shown when a page crashes or its files can't load. Not lazy, because loading may be what failed.
+const crashed = (
+  <div className="wrap page">
+    <h1>This page didn't load</h1>
+    <p className="gap-top"><button type="button" onClick={() => location.reload()}>Reload</button></p>
+  </div>
+)
+
 const routes: RouteObject[] = [
   {
     element: <Shell />,
-    errorElement: notFound,
+    errorElement: crashed,
     children: [
       { path: '/', element: page(() => import('@/pages/Home')) },
       { path: '/about', element: page(() => import('@/pages/About')) },
