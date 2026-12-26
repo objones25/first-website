@@ -5,6 +5,8 @@ description: Checks how the built site looks and behaves in every state that has
 
 # Check the site
 
+Needs Google Chrome; `CHROME_PATH` points the script at another copy. If any step finds a problem, fix it and start again at step 1, because the later steps look at the build.
+
 1. `npm run typecheck && npm test && npm run build`, then `npm run preview -- --strictPort` in the background. Check the build, not the dev server: the prerendered pages exist only there.
 2. `.claude/skills/check-site/scripts/shots.sh OUT_DIR` writes nine screenshots, with `OUT_DIR` outside the repo. Open each at full size; overlaps don't show in a contact sheet.
 3. Phone sizes, in Chrome on the preview address, with this as page script. Take a screenshot, scroll each frame, and take more:
@@ -15,11 +17,16 @@ description: Checks how the built site looks and behaves in every state that has
    ```
 
    Chrome's own window resize often does nothing, which is why these are frames.
-4. Read the console for errors, then stop the preview and close the tab.
+   Each frame's `scrollWidth` should equal its width.
+4. Open an address with a section in it (`/#retrieval`). The section's top line should sit 24px below the top of the window, and stay there while the data loads.
+5. Read the console for errors, then stop the preview and close the tab.
+6. If something broke that this list would have missed, add it below.
 
 ## What to look for
 
 - Labels on the map over a town, or over the intro text. The tall and narrow shots caught both.
 - Anything that flies in from a corner on load: the first frame must already be in place.
+- Marks showing before an animation starts, such as red dots where the pen strokes will be. Catch them by jumping to the section and taking a screenshot at once.
 - Red on something that is not live, picked or reached.
+- Text laid over a picture or above a line (the red corrections, the Atelier text) at 390, 768, 900 and 1100px wide. The dinosaur's tail ran into the text at 900.
 - With reduced motion, each animation showing its finished state and the hero clip paused.
