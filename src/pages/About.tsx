@@ -19,18 +19,24 @@ export default function About() {
         <div className="text">
           <h1>I'm always building something</h1>
           <p>
-            Most of it is stuff I want to use myself, like an agent that picks out good YouTube videos because my feed
-            kept filling up with clickbait.
+            A lot of it is for me, like <a href="/#marginalia">Marginalia</a>, an app I made to get the ideas out of
+            years of notes without rereading them all. An agent does the reading, and I keep tinkering with how it
+            works. I added a diagnostics page to see what it spends its time on and where it could be more efficient. A
+            small, cheap model makes its simpler decisions because they don't need an expensive one.
           </p>
           <p>
-            I'd like to do that for clients. When someone brings me a problem and asks for an agent, I want to know
-            whether something simpler would solve it. At a startup called PlungeAI, one client had someone looking up
-            prices by hand and typing them into a spreadsheet. I built an app that checked their prices and a
-            competitor's and emailed what changed that week, and they used it instead.
+            I've also worked on making the ideas easier to understand. Some of them only made sense to me as a picture,
+            which is why the app draws graphs and diagrams, and I can ask it to explain anything I'm stuck on. All of it
+            is laid out as a brain that was hard to find my way around until I added a way to zoom in on a topic and go
+            back.
           </p>
           <p>
-            I'm a computer science master's student at UC Santa Barbara with a math degree from UCLA, and I'm mostly a
-            self-taught engineer. I'm looking for forward-deployed engineering roles and summer 2027 internships.
+            I'd like to work with clients the same way, by seeing how they use what I build and continuing to improve
+            it.
+          </p>
+          <p>
+            I'm a computer science master's student at UC Santa Barbara with a math degree from UCLA. I'm looking for
+            forward-deployed engineering roles and summer 2027 internships.
           </p>
           <p className="links">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
