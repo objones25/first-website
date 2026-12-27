@@ -43,6 +43,8 @@ Keep audits, plans, mock-ups and notes out of the repo.
 
 - No invented claims, numbers, dates or courses. Facts come from `src/data/profile.ts`, the project repos and the owner.
 - The owner's email is `profile.email`. Never write it anywhere else, except `cv/cv.tex`, which can't import it. Never put the owner's personal Gmail or phone number in the repo.
+- Never move sentences here from an application, a transcript or another page of this site, even reworded. Take the fact, write it so it makes sense in this passage, and make the passage tell a story. The About page can name a project but doesn't retell its section on the home page.
+- Keep PlungeAI off the About page; it stays on the CV (owner, 2026-12-27).
 - Start each project's text with why the owner built it, in their words. Leave out what a project cost.
 - Before writing about PlungeAI, read "Rules for using PlungeAI" in the owner's private job search repo (the `add-project-section` skill says where). Never name a client.
 - Course codes use `CMPSC`, not `CS`.
