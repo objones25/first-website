@@ -48,6 +48,10 @@ ffmpeg -y -ss 5 -i public/projects/pokemon-red-ppo/start.mp4 -frames:v 1 public/
 
 The film shows the plugin's own gallery, so record it again when the gallery has visibly changed. Serve it with `node scripts/serve.mjs --no-open` in the plugin's folder, then record with the `objones:film-the-app` skill and [scripts/gallery-shots.mjs](scripts/gallery-shots.mjs) (shot `dashboard`, 1920 by 1200). Pick no green themes. Save it as `public/projects/atelier/dashboard.mp4`, with its first frame as `dashboard.jpg`.
 
+## The dashboard film on the About page
+
+`public/projects/claude-dashboard/` shows the owner's log reader on December 27 and December 30, 2026. Those days are over, so it never needs refreshing. The app's repo is private: never link to it. A new film has to be shot from a copy of the logs and searched for private repo names, email addresses and costs before it goes in. Shoot both themes, wide (1920 by 1080) and phone (1080 by 1800), to the same timing, because `DashboardFilm.tsx` has one cut time for all four.
+
 ## After changing titles or the CV
 
 `npm run og` for share images, `npm run cv` for the CV PDF; commit both outputs.
