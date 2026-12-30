@@ -1,6 +1,6 @@
 ---
 name: add-project-section
-description: Adds a project to the home page, or redraws a section or the hero, from looking at the real project to an open pull request, and writes the section's copy. Use when the user wants a new project on the site, a section or the hero redesigned, a different picture for a project, or section text rewritten.
+description: Adds or redraws a section of the home or About page, or changes the site's look, from looking at the real project to an open pull request, and writes the copy. Use first, before Atelier or another design skill, when the user wants a new project on the site, a section, the hero or the whole site redesigned or made more interesting, a different picture for a project, or text rewritten.
 ---
 
 # Add or redraw a project section

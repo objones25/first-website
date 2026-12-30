@@ -17,6 +17,7 @@ What they share: the picture is the project's own output, and the picture makes 
 
 ## Rejected
 
+- Whole-site looks, built or mocked up before the owner had picked one (2026-12-24): a pea-green terminal screen with dots over the photos ("The colors are awful"), then beige paper and black ink (stopped halfway), then a dark lab instrument whose points morph between diagrams ("These make no sense. They are useless"). Themes rolled at random by a design skill: "I feel like these aren't new or interesting". The plain white page got "I like the style"; its interest is in what each project shows.
 - Gray boxes or bars standing in for data, and grids of little pages filling with lines: "AI slop".
 - A timetable chart of the games: "a graph instead of a map".
 - A made-up search box with results that reorder.

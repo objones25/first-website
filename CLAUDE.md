@@ -17,14 +17,14 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 
 | Job | Skill |
 | --- | --- |
-| Add or redraw a section, or write its copy | `add-project-section`, with the owner's verdicts in its `examples.md` |
+| Add or redraw a section on either page, change the site's look, or write copy | `add-project-section`, before Atelier or any other design skill; the owner's verdicts are in its `examples.md` |
 | Refresh data, footage or share images | `update-site-data` |
 | Check the built page before a pull request | `check-site` |
 
 ## How we work
 
 1. **Look first.** Open the live site in Chrome before suggesting a design change.
-2. **Mock up one section** with real data. The next one waits until the owner approves this one.
+2. **Mock up one section** with real data. The next one waits until the owner approves this one. A new look for the whole site starts the same way, even when the owner says to do whatever you want.
 3. **Build it on a branch, run `check-site`, open a pull request.** Pushing to `main` deploys. The owner merges.
 4. **Refine the skill you used.** Each correction from the owner goes into that skill or its `examples.md`, in the same pull request, as the owner's words and what to do instead. Tell the owner which of these files changed. Replace or shorten a line before adding one. A job done by hand twice becomes a skill.
 
