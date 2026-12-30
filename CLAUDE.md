@@ -7,8 +7,8 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 | Where | What |
 | --- | --- |
 | `src/pages/Home.tsx` | the one scrolling page, a `<section id>` per project; `About.tsx` is the other page |
-| `src/components/home/` | what each section shows; `Courses.tsx` and `RulesWall.tsx`, one level up, are on the About page |
-| `src/data/` | facts: `profile.ts`, earlier projects and old addresses (`projects.ts`), plugins (`skills.ts`), page titles |
+| `src/components/home/` | what each section shows; the pictures on the About page are one level up |
+| `src/data/` | facts: `profile.ts`, earlier projects and old addresses (`projects.ts`), page titles |
 | `src/brain/`, `src/atelier/` | code copied from the brain-map skill and the atelier plugin |
 | `public/data/`, `public/projects/` | recorded data and media, written from the project repos |
 | `prerender/`, `scripts/` | a file per route at build time; data, share images and the CV |

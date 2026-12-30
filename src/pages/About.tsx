@@ -1,8 +1,9 @@
 import { Courses } from '@/components/Courses'
+import { DashboardFilm } from '@/components/DashboardFilm'
 import { RulesWall } from '@/components/RulesWall'
+import { SkillLoop } from '@/components/SkillLoop'
 import { pageMeta } from '@/data/pageMeta'
 import { profile } from '@/data/profile'
-import { plugins } from '@/data/skills'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 
 export default function About() {
@@ -54,6 +55,31 @@ export default function About() {
 
       <section aria-labelledby="tools"><div className="wrap">
         <h2 id="tools">How I use Claude Code</h2>
+        <div className="prose gap-top">
+          <p>
+            I built a Mac app that reads my Claude Code logs, because I wanted to see what was filling up the context
+            and what in my setup needed to change.
+          </p>
+          <p>
+            While I was working on it, I found out that I had too many skills installed. Claude picks a skill by reading
+            its description, and there were so many that most of the descriptions had been cut off after a few words. I
+            gave the list more room and then removed a lot of plugins, and now none of them are cut off.
+          </p>
+        </div>
+        <DashboardFilm />
+        <div className="prose">
+          <p>
+            When I find a way of working that I want to use again, I have Claude turn it into a skill. When the skill
+            gets something wrong later, I have Claude work out why and change it, so I'm not correcting the same thing
+            twice.
+          </p>
+          <p>The one below takes what I ask for and rewrites it to aim higher.</p>
+        </div>
+        <SkillLoop />
+        <p className="prose">
+          My skills are in <a href="https://github.com/objones25/claude-code-toolkit">objones</a>, and{' '}
+          <a href="https://github.com/objones25/atelier">Atelier</a> is my design plugin.
+        </p>
         <RulesWall />
         <div className="prose">
           <p>
@@ -63,8 +89,6 @@ export default function About() {
           </p>
           <p>
             Now I treat Claude more like an employee. I can have five sessions open and go back and forth between them.
-            When one gets something wrong I correct it, turn that into a rule or a skill if it will come up again, and
-            have it redo the task.
           </p>
           <p className="dim">
             The models keep changing, so I keep changing how I work with them. Some of what I've learned from:{' '}
@@ -73,10 +97,6 @@ export default function About() {
             RoboNuggets on <a href="https://www.youtube.com/watch?v=VQyYzLJ6xos">writing skills</a> and{' '}
             <a href="https://www.youtube.com/watch?v=wVt6a_r-t-k">refining them</a>.
           </p>
-          <p className="dim">These are the plugins I have switched on:</p>
-        </div>
-        <div className="earlier gap-top">
-          {plugins.map(plugin => <a key={plugin.name} href={plugin.href}><b>{plugin.name}</b><span>{plugin.what}</span></a>)}
         </div>
       </div></section>
     </>

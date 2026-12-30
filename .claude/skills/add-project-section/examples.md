@@ -12,6 +12,8 @@ Dates are when the owner said it. "Why" is Claude's reading unless it is in quot
 | Language model | both models' answers to one question, with an arc from each written word to the words the model looked at | "the arcs are interesting but they get old fast maybe don't do token by token", then "approved" once they drew in one sweep and stayed still (2026-12-26) |
 | About: how I use Claude Code | "Fix it", readable only as the gap in a wall of rules from the owner's old skills, until the rules clear and it stands alone. The image is the negative-space skill's own: "you define the vase by shading everything that is not the vase" | "yes. That looks amazing" (2026-12-26) |
 | About: coursework and teaching | the same courses and grades, still, with each name as large as its column allows: solid for the graded term, outlined for the next | "yeah that's better" (2026-12-26) |
+| About: the dashboard film | the running app on two real days, one description cut short and then whole, made in HyperFrames in both themes and a phone version | a plain recording first got "I would much rather you use hyperframes with the actual app", then "yes" (2026-12-30) |
+| About: refining a skill | `be-ambitious` going round once in the owner's own words, on one line as thick as the letters that comes back up as the command's slash | "I approve of the picture. I don't like how the s and part of the loop overlap" (2026-12-30). The line now starts clear of the "s" |
 
 What they share: the picture is the project's own output, and the picture makes the point before the text does.
 
@@ -33,6 +35,10 @@ What they share: the picture is the project's own output, and the picture makes 
 - Course names that each acted out their subject (letters falling as particles, text decoding, a wave): "I don't want this to be animated. Just visually interesting. This looks unnecessary and is distracting."
 - Charts that need a caption to be read (attention drawn layer by layer, 26 hours of GPU power): "Stop showing bullshit slop that doesn't matter".
 - A film of the training dashboard: "I don't want the dashboard on the website as a demo". Link it.
+- The toolkit's rules, skills and subagents set in type, and the list of plugins: "I don't want something I constantly want to update. I want more of an explanation of how I add and refine skills." Show something that happened, not an inventory.
+- Two charts that disagreed about February 29: "I don't get the chart", then "I want the visual to represent the process of add and refining skills not a mistake that adding a skill solves". Draw the process, with the mistake as one step of it.
+- A second film straight after the first: "I don't want two videos in a row."
+- `agent-crew` as the example of a skill improved by use: it had never been loaded. Search the transcripts before saying the owner uses something.
 
 ## Copy
 

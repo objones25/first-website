@@ -148,13 +148,50 @@ creature-trex .creature__bar button { min-height: 44px; margin-right: 18px; padd
 .moves a { margin-left: 12px; padding: 2px 7px; background: var(--bg); font-weight: 500; text-decoration: none; font-size: 14px }
 
 /* The old rules on the About page, with the request as the gap in them. The ratios hold the space until it is drawn. */
-.wall { display: block; width: 100%; aspect-ratio: 1104 / 429; margin-top: 32px }
+.wall { display: block; width: 100%; aspect-ratio: 1104 / 429; margin-top: 88px }
 .wall-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; margin: 10px 0 44px; font-size: 14px }
 .wall-foot p { margin: 0 }
 .wall-foot button { flex: none; font-size: 15px }
 @media (max-width: 600px) {
   .wall { aspect-ratio: 358 / 442 }
   .wall-foot { flex-direction: column; align-items: flex-start }
+}
+
+.film { margin: 40px 0 88px }
+.film-days { display: flex; align-items: center; gap: clamp(14px, 5vw, 28px); white-space: nowrap; margin-bottom: 20px; border-bottom: 1px solid var(--line) }
+.film-days button { min-height: 48px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink2) }
+.film-days button:hover { color: var(--ink) }
+.film-days [aria-pressed] { margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: clamp(17px, 2vw, 22px) }
+.film-days [aria-pressed='true'] { border-color: var(--acc); color: var(--ink) }
+.film-days .film-play { margin-left: auto; min-width: 44px }
+.film video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px }
+
+/* The line is as thick as the letters. Type and positions are in shares of the picture's width. */
+.loop-box { container-type: inline-size; margin: 56px 0 48px }
+.loop { position: relative; aspect-ratio: 1192 / 640 }
+.loop svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 21 }
+.loop ol { list-style: none; margin: 0; padding: 0 }
+.loop li, .loop-name { position: absolute }
+.loop li p { font-size: 2.95cqw; line-height: 1.14; font-weight: 500; letter-spacing: -.022em; text-wrap: balance }
+.loop small { display: block; white-space: nowrap; margin-bottom: 6px; font-size: 15px; line-height: 1.4; color: var(--ink2) }
+.loop .loop-name { left: 16.6%; top: 14.4%; font-size: 12cqw; line-height: 1; font-weight: 800; letter-spacing: -.045em; white-space: nowrap }
+.loop-made { left: 16.9%; top: 0 }
+.loop-wrong { left: 71.5%; top: 44%; width: 28.5% }
+.loop-added { left: 31%; top: 77.5%; width: 44% }
+.loop-added p { color: var(--acc) }
+.loop-again { left: 16.9%; top: 47%; width: 27% }
+.loop-tall { display: none }
+@container (max-width: 1080px) {
+  .loop { width: 358px; height: 640px; max-width: 100%; aspect-ratio: auto; margin: 0 auto }
+  .loop-wide { display: none }
+  .loop-tall { display: block }
+  .loop svg { stroke-width: 8.5 }
+  .loop .loop-name { left: 10%; top: 91px; font-size: min(46px, 12.85cqw) }
+  .loop li { left: 10.6%; width: 76% }
+  .loop li p { font-size: min(24px, 6.7cqw) }
+  .loop-wrong { top: 166px }
+  .loop-added { top: 300px }
+  .loop-again { top: 474px }
 }
 
 /* Arm and earlier builds. The arm photo is black and white at the owner's request. */
