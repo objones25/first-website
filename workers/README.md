@@ -17,7 +17,7 @@ npm run typecheck
 npm run build:check  # wrangler deploy --dry-run
 ```
 
-From `workers/youtube-feed/`: `npm run dev` (`wrangler dev`) and `npm run deploy` (`wrangler deploy`, never run by CI).
+From `workers/youtube-feed/`: `npm run dev` (`wrangler dev`) and `npm run deploy` (`wrangler deploy`, never run by CI). The worker refuses a list that `isFeed` in `src/lib/feed.ts` rejects, so deploy it again after changing that check.
 
 ## Configuration
 
