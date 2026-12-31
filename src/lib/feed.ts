@@ -1,4 +1,5 @@
-// The daily list the youtube-feed worker serves (workers/youtube-feed).
+// The daily list the youtube-feed worker serves. The worker checks what is published with isFeed too,
+// so deploy it again after changing that (workers/youtube-feed).
 export const GROUPS = { short: 'For a short gap', sitting: 'One sitting', evening: 'Tonight' } as const
 export type Group = keyof typeof GROUPS
 

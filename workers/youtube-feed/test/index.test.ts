@@ -79,6 +79,9 @@ describe('youtube-feed', () => {
     ['null', 'null'],
     ['a feed without a day', JSON.stringify({ videos: [] })],
     ['a feed without videos', JSON.stringify({ day: '2026-12-24' })],
+    ['a day with a time', JSON.stringify({ ...FEED, day: '2026-12-24T07:00:00Z' })],
+    ['a video in an unknown group', JSON.stringify({ ...FEED, videos: [{ ...FEED.videos[0], group: 'long' }] })],
+    ['a video without a thumbnail_url', JSON.stringify({ ...FEED, videos: [{ ...FEED.videos[0], thumbnail_url: undefined }] })],
   ])('refuses %s and keeps the last feed', async (_name, body) => {
     const { get, put } = setup()
     await put(JSON.stringify(FEED))

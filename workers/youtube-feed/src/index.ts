@@ -1,3 +1,5 @@
+// The site's own check, so that a list it would refuse to show fails here, where the publisher sees it.
+import { isFeed } from '../../../src/lib/feed'
 import { bearerToken } from '../../shared/src/auth'
 import { PayloadTooLargeError, jsonError, readBodyCapped, type RateLimiter } from '../../shared/src/http'
 import { corsHeaders, isAllowedOrigin } from '../../shared/src/origin'
@@ -22,12 +24,6 @@ async function mayPublish(request: Request, env: Env): Promise<boolean> {
   if (!env.PUBLISH_TOKEN) throw new Error('PUBLISH_TOKEN is not set (wrangler secret put PUBLISH_TOKEN)')
   const token = bearerToken(request.headers)
   return token !== null && (await sha256Hex(token)) === (await sha256Hex(env.PUBLISH_TOKEN))
-}
-
-function isFeed(value: unknown): boolean {
-  if (typeof value !== 'object' || value === null) return false
-  const { day, videos } = value as Record<string, unknown>
-  return typeof day === 'string' && Array.isArray(videos)
 }
 
 async function publish(request: Request, env: Env): Promise<Response> {

@@ -1,4 +1,5 @@
 import { createElement, useEffect, useRef } from 'react'
+import { playVideo } from '@/lib/playVideo'
 import { reducedMotion, useSeen } from './useSeen'
 
 export const GALLERY = 'https://objones25.github.io/atelier/gallery/'
@@ -23,12 +24,12 @@ export function Library() {
   }, [])
 
   useEffect(() => {
-    if (seen && !reducedMotion() && !trex.current?.paused) film.current!.play().catch(report)
+    if (seen && !reducedMotion() && !trex.current?.paused) playVideo(film.current!, 'The Atelier film')
   }, [seen])
 
   const follow = () => {
     if (trex.current!.paused) film.current!.pause()
-    else film.current!.play().catch(report)
+    else playVideo(film.current!, 'The Atelier film')
   }
 
   return (

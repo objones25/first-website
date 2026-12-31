@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { playVideo } from '@/lib/playVideo'
 import { reducedMotion } from './useSeen'
 
 // The start of game 0, the ringed dot on the map, at 12 steps a second.
@@ -8,7 +9,7 @@ export function Footage() {
   const toggle = () => {
     const video = clip.current!
     if (!video.paused) return video.pause()
-    video.play().catch((error: Error) => console.error(`The clip did not play: ${error.message}`))
+    playVideo(video, 'The clip')
   }
   return (
     <div className="shot">

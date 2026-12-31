@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { playVideo } from '@/lib/playVideo'
 import { useMedia } from '@/hooks/useMedia'
 import { reducedMotion, useSeen } from './home/useSeen'
 
@@ -16,10 +17,7 @@ export function DashboardFilm() {
   const dark = useMedia('(prefers-color-scheme: dark)')
   const file = `/projects/claude-dashboard/${phone ? 'phone' : 'wide'}-${dark ? 'dark' : 'light'}`
 
-  const play = () => clip.current!.play().catch((error: Error) => {
-    // Swapping the file for another theme or width interrupts the old one, which is not a failure.
-    if (error.name !== 'AbortError') console.error(`The film did not play: ${error.message}`)
-  })
+  const play = () => playVideo(clip.current!, 'The film')
   useEffect(() => {
     setLater(false)
     if (seen && !reducedMotion()) play()
