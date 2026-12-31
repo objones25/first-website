@@ -14,6 +14,7 @@ Owen Jones's portfolio, owenbeckettjones.com: a React + Vite SPA on GitHub Pages
 | `prerender/`, `scripts/` | a file per route at build time; data, share images and the CV |
 | `cv/cv.tex` | the CV, built with `npm run cv` |
 | `workers/youtube-feed/` | the live video list |
+| `.github/factory/`, `REVIEW.md` | the merge gate on each pull request and the weekly scan; past mistakes the reviewer looks for |
 
 | Job | Skill |
 | --- | --- |
