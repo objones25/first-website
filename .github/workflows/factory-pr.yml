@@ -74,7 +74,9 @@ jobs:
           jq -r '.closingIssuesReferences[].url' .factory/pr.json | while read -r url; do
             gh issue view "$url" --json title,body,comments
           done | jq -s . > .factory/issues.json
-          # The base branch's rules judge the change, so a pull request can't rewrite its own review.
+          # The base branch's rules judge the change. The Claude action below restores the root CLAUDE.md, .claude and
+          # .mcp.json from the base branch itself (SENSITIVE_PATHS in its restore-config.ts), so they aren't listed here.
+          # Not covered: GitHub runs this workflow file as the pull request wrote it, so the owner reads changes to it.
           for path in .github/factory REVIEW.md; do
             if git cat-file -e "$BASE:$path" 2> /dev/null; then git checkout "$BASE" -- "$path"; fi
           done
